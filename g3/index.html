@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3학년 과학 복습 탐험대</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1f2a37;--sub:#56627a;--bg:#f3f7ee;--card:#fff;--line:#dbe5cf;--g:#2e8b57;--g2:#e0f3e6;--y:#ffc83d;--y2:#fff4cf;--r:#d9443a;--r2:#fde4e1;--b:#2f6fde;--b2:#e3ecfd;--o:#ef8a2b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Malgun Gothic",sans-serif}
+body{min-height:100vh;font-size:18px}
+button{font:inherit}
+header{position:sticky;top:0;z-index:20;background:#23402f;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:12px}
+header .logo{font-weight:800;font-size:18px;white-space:nowrap}
+header .logo span{color:var(--y)}
+.chs{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.chs button{border:0;border-radius:999px;padding:6px 12px 8px;font-size:14px;font-weight:800;background:#36573f;color:#cfe3d4;cursor:pointer;position:relative;overflow:hidden;min-width:118px}
+.chs button.on{background:var(--y);color:#23402f}
+.chs button .bar{position:absolute;left:0;bottom:0;height:4px;background:#7fd39b}
+.chs button.on .bar{background:#23402f}
+.reset{border:0;background:transparent;color:#cfe3d4;font-size:14px;cursor:pointer;padding:6px}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 120px}
+.screen{animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;background:var(--g2);color:var(--g);font-weight:800;border-radius:8px;padding:4px 10px;font-size:14px}
+h1{font-size:36px;margin:8px 0;letter-spacing:-.5px}
+h2{font-size:28px;margin:6px 0 10px;letter-spacing:-.5px}
+h3{font-size:21px;margin:0 0 8px}
+.lead{font-size:19px;color:var(--sub);line-height:1.65;margin:4px 0 16px}
+p{line-height:1.7;margin:8px 0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.two,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}h1{font-size:28px}h2{font-size:23px}}
+.pic{width:100%;border-radius:16px;display:block;border:2px solid var(--line)}
+.big{font-size:22px;font-weight:800;line-height:1.5}
+.qbox{background:#23402f;color:#fff;border-radius:16px;padding:14px 18px;font-size:22px;font-weight:800;margin:12px 0}
+.qbox small{display:block;font-size:15px;color:#cfe3d4;font-weight:600;margin-bottom:4px}
+.key{background:var(--y2);border-left:6px solid var(--y);border-radius:10px;padding:12px 16px;line-height:1.7;margin:12px 0}
+.mis{background:var(--b2);border-left:6px solid var(--b);border-radius:10px;padding:12px 16px;line-height:1.7;margin:12px 0}
+.ws{margin:14px 0;background:#fffdf6;border:2px dashed #d3ad4f;border-radius:16px;padding:12px 16px;line-height:1.7}
+.ws b.t{display:inline-block;background:#23402f;color:#fff;border-radius:8px;padding:2px 10px;font-size:15px;margin-right:6px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-size:18px;font-weight:800;cursor:pointer;background:#23402f;color:#fff}
+.btn.y{background:var(--y);color:#23402f}
+.btn.ghost{background:#fff;color:#23402f;border:2px solid #23402f}
+.btn.sm{padding:8px 14px;font-size:16px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.navbar{position:fixed;bottom:0;left:0;right:0;background:rgba(243,247,238,.97);border-top:2px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:15}
+.navbar .msg{font-size:16px;color:var(--sub);font-weight:700;text-align:center;flex:1}
+#next{min-width:190px}
+/* hero */
+.hero{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--line)}
+.hero img{width:100%;display:block}
+.herotxt{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(transparent,rgba(20,40,28,.85));color:#fff}
+.herotxt .lead{color:#e9f5ec}
+.herotxt .tag{background:var(--y);color:#23402f}
+.chcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}
+.chcard b{display:block;font-size:19px;margin:4px 0}
+.chcard span{color:var(--sub);font-size:15px;line-height:1.5;display:block}
+ol.how{margin:6px 0 0;padding-left:22px;line-height:1.8}
+/* quiz */
+.quiz{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;position:relative}
+.qhead{font-weight:800;color:var(--g);font-size:15px}
+.qq{font-size:22px;font-weight:800;line-height:1.5;margin:6px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid #cfd8c6;background:#fbfdf9;border-radius:14px;padding:13px 16px;font-size:19px;text-align:left;cursor:pointer;font-weight:600;color:var(--ink)}
+.opt:hover{border-color:var(--g)}
+.opt:disabled{opacity:.45;cursor:default}
+.opt.right{background:var(--g2);border-color:var(--g)}
+.fb{margin-top:12px;font-size:18px;line-height:1.6;min-height:10px}
+.okc{color:var(--g);font-weight:800}
+.noc{color:#b4541a;font-weight:700}
+.fbbox{border-radius:12px;padding:12px 14px}
+.fbbox.ok{background:var(--g2)}
+.fbbox.no{background:#fff0e0}
+.fbbox.back{background:var(--r2)}
+.qdone{font-size:22px;font-weight:800;color:var(--g);text-align:center;padding:14px}
+/* sorter */
+.sorter{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;min-height:20px}
+.item{border:2px solid #cfd8c6;background:#fbfdf9;border-radius:12px;padding:9px 12px;font-size:17px;cursor:pointer;display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600;text-align:left}
+.item .ie{font-size:24px}
+.item.sel{border-color:var(--o);background:#fff3e3;box-shadow:0 0 0 3px #ffd7a8}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sorter.two-bins .bins{grid-template-columns:1fr 1fr}
+.bin{border:2px dashed #9fb497;border-radius:14px;padding:10px;min-height:76px;cursor:pointer;background:#f7faf3}
+.bin:hover{background:#eef6e6}
+.bt{font-weight:800;font-size:17px;margin-bottom:6px}
+.bc{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--g2);color:#17583a;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.lock{position:absolute;inset:0;background:rgba(255,255,255,.88);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:800;color:#b4541a;padding:20px;z-index:3}
+.hide{display:none!important}
+/* explorer */
+.xgrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.xgrid.cols2{grid-template-columns:1fr 1fr}
+.xgrid.cols4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.xgrid,.xgrid.cols4{grid-template-columns:1fr 1fr}}
+.xcard{border:2px solid #cfd8c6;background:#fff;border-radius:16px;padding:8px;cursor:pointer;text-align:center;color:var(--ink)}
+.xcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
+.xe{font-size:44px;padding:10px 0 2px}
+.xt{font-weight:800;font-size:19px;margin-top:6px}
+.xs{font-size:14px;color:var(--o);font-weight:700}
+.xcard.seen{border-color:var(--g);background:#f4fbf6}
+.xcard.seen .xs{color:var(--g)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,30,20,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#fff;border-radius:20px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px}
+.mhead img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+.mbody{font-size:18px;line-height:1.7}
+.mbody dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0}
+.mbody dt{font-weight:800;color:var(--g);white-space:nowrap}
+.mbody dd{margin:0}
+.mfoot{text-align:right;margin-top:14px}
+.credit{font-size:12px;color:#8a93a3;margin-top:8px}
+/* toy */
+.toysvg{width:100%;max-height:260px;display:block}
+.spin{animation:spin .35s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toyctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.toycap{font-weight:800;font-size:19px}
+/* forest */
+.fctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fctl input[type=range]{width:220px;accent-color:#2e8b57}
+.fstat{font-size:20px;font-weight:800;margin:10px 0}
+.fgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:560px}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:30px;border-radius:8px;background:#e8f3df}
+.cell.stump{background:#f1e7d6}
+.cell.stump::after{content:"";width:46%;height:30%;background:#9b6b3d;border-radius:50%;box-shadow:inset 0 -3px 0 #7a5230}
+table{border-collapse:collapse;width:100%}
+.tbl td,.tbl th{border:2px solid #cfd8c6;padding:7px 8px;text-align:center;font-size:17px}
+.tbl th{background:#eef5e7}
+/* village */
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.vtabs button{border:2px solid #cfd8c6;background:#fff;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.vtabs button.on{background:#23402f;color:#fff;border-color:#23402f}
+.vtabs button.ok::after{content:" ✔";color:#7fd39b}
+.scene{width:100%;border-radius:14px;display:block;border:2px solid var(--line)}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:10px 0}
+.cond{display:flex;justify-content:space-between;font-size:17px;font-weight:700;border-bottom:1px dashed #d6e0cc;padding:3px 0}
+.lv{letter-spacing:2px;color:var(--o)}
+.lv i{color:#d6dccf;font-style:normal}
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ebtn{border:2px solid #cfd8c6;background:#fbfdf9;border-radius:12px;padding:10px;font-size:17px;font-weight:800;cursor:pointer;color:var(--ink)}
+.ebtn.pick{background:var(--g2);border-color:var(--g)}
+.ebtn:disabled{opacity:.45}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.feat label{border:2px solid #cfd8c6;border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700;background:#fff}
+.feat input{transform:scale(1.3);margin-right:6px}
+/* lab */
+.labwrap{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+@media(max-width:860px){.labwrap{grid-template-columns:1fr}}
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f6efe1;border-radius:16px;padding:8px;border:2px solid #e6d8bb}
+.lh{width:100%;display:block}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.steps .btn{font-size:16px;padding:9px 13px;border-radius:10px}
+.steps .btn.doneb{background:var(--g2);color:var(--g)}
+.clock{font-size:20px;font-weight:800;margin:6px 0}
+.glow{animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.graph{width:100%;background:#fff;border:2px solid var(--line);border-radius:14px}
+.pred label{display:inline-flex;align-items:center;gap:6px;border:2px solid #cfd8c6;border-radius:12px;padding:8px 12px;margin:4px;cursor:pointer;font-weight:700;background:#fff}
+/* house */
+.pin{cursor:pointer}
+.pin circle{fill:#ef8a2b;stroke:#fff;stroke-width:4}
+.pin text{fill:#fff;font-weight:800;font-size:22px}
+.pin.seen circle{fill:#2e8b57}
+.pin:not(.seen) circle{animation:pulse 1.4s infinite}
+@keyframes pulse{50%{stroke-width:9;stroke:#ffd7a8}}
+/* letter */
+.letter{background:#fffaf0 repeating-linear-gradient(#fffaf0 0 34px,#ecdcbf 34px 35px);border-radius:12px;padding:18px 24px;font-size:20px;line-height:35px;border:2px solid #ecdcbf;box-shadow:0 6px 0 #e6d3ae}
+.checks label{display:flex;gap:10px;align-items:center;font-size:19px;font-weight:700;padding:8px 0;border-bottom:1px dashed #d6e0cc;cursor:pointer}
+.checks input{transform:scale(1.5)}
+.sumlist li{margin:6px 0;line-height:1.6}
+.small{font-size:14px;color:var(--sub)}
+.endbig{text-align:center;padding:20px}
+.endbig .e{font-size:70px}
+/* ===== v2 디자인 ===== */
+body{--zc:#2e9b5f;--zd:#1f6e42;--zl:#e3f5ea;--bg:#f1f8ef;background:var(--bg);background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.06) 1px,transparent 0);background-size:22px 22px;transition:background-color .4s}
+body[data-z="2"]{--zc:#2f80d1;--zd:#1d5a9a;--zl:#e2effc;--bg:#eef5fd}
+body[data-z="3"]{--zc:#e8663d;--zd:#a8441f;--zl:#fde9e1;--bg:#fdf2ec}
+header{background:var(--zd);transition:background .4s;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.chs button{background:rgba(255,255,255,.14);color:#fff;min-width:140px}
+.chs button.on{background:#fff;color:var(--zd)}
+.chs button .bar{background:var(--y)}
+.chs button.on .bar{background:var(--zc)}
+.chs button.lockd{opacity:.55}
+.btn{box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.btn:not(.y):not(.ghost){background:var(--zd)}
+.btn.ghost{color:var(--zd);border-color:var(--zd)}
+.navbar{background:rgba(255,255,255,.95)}
+.shead{display:flex;gap:14px;align-items:center;margin:6px 0 14px}
+.sic{width:66px;height:66px;border-radius:20px;background:var(--zc);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;box-shadow:0 5px 0 var(--zd)}
+.smeta{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:800}
+.smeta span{border-radius:999px;padding:3px 10px}
+.zb{background:var(--zl);color:var(--zd)}
+.kb{background:var(--zd);color:#fff}
+.pgb{background:#fff;color:var(--sub);border:1px solid var(--line)}
+.shead h2{margin:5px 0 0}
+.say{display:flex;gap:12px;align-items:flex-start;margin:8px 0 14px}
+.say .av{width:54px;height:54px;border-radius:50%;background:#fff;border:3px solid var(--zc);display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.say .bub{position:relative;background:#fff;border:2px solid var(--zc);border-radius:18px;padding:10px 16px;font-size:18px;line-height:1.65;font-weight:600;flex:1}
+.say .bub::before{content:"";position:absolute;left:-11px;top:17px;border:9px solid transparent;border-right-color:var(--zc);border-left:0}
+.card{border:0;box-shadow:0 1px 0 rgba(0,0,0,.04),0 6px 18px rgba(20,50,30,.08)}
+.concept{position:relative;background:linear-gradient(135deg,var(--zl),#fff 70%);border:3px solid var(--zc);border-radius:20px;padding:22px 20px 16px;font-size:20px;line-height:1.75;margin:18px 0 12px}
+.concept::before{content:"핵심 개념";position:absolute;top:-14px;left:16px;background:var(--zc);color:#fff;font-size:14px;font-weight:800;border-radius:999px;padding:3px 12px}
+.rtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.rtiles{grid-template-columns:1fr 1fr}}
+.rtile{background:#fff;border-radius:18px;padding:12px 10px;text-align:center;box-shadow:0 4px 0 var(--zl),0 4px 14px rgba(0,0,0,.06);border:2px solid var(--zl)}
+.rtile .re{font-size:44px;line-height:1.2}
+.rtile b{display:block;font-size:19px;margin:4px 0 2px}
+.rtile span{font-size:15px;color:var(--sub);line-height:1.45;display:block}
+.ws{background:#fffef8;border:2px dashed #d3ad4f;border-left:10px solid #f2c94c;border-radius:14px}
+.ws b.t{background:#f2c94c;color:#3d2f00}
+.quiz,.sorter{border:0;border-top:8px solid var(--zc);box-shadow:0 6px 18px rgba(20,50,30,.1)}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border-color:#d6ddd0}
+.opt:hover{border-color:var(--zc)}
+.ol{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--zl);color:var(--zd);font-weight:900;align-items:center;justify-content:center;flex:none;font-size:16px}
+.oxbtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.oxb{border:3px solid #d6ddd0;background:#fff;border-radius:22px;font-size:64px;padding:12px 0 6px;cursor:pointer;font-weight:900;line-height:1}
+.oxb small{display:block;font-size:19px;color:var(--sub);margin-top:6px;font-weight:800}
+.oxb.opt{flex-direction:column;justify-content:center;padding:16px 0 12px}
+.oxb:disabled{opacity:.45}
+.oxb.right{background:var(--g2);border-color:var(--g)}
+.qtag{display:inline-block;background:var(--zl);color:var(--zd);font-weight:800;border-radius:8px;padding:2px 10px;font-size:14px;margin-left:6px}
+.xcard{border:0;box-shadow:0 4px 14px rgba(0,0,0,.08);position:relative;overflow:hidden}
+.xcard.seen::after{content:"읽음";position:absolute;top:10px;right:10px;transform:rotate(12deg);border:3px solid #d9443a;color:#d9443a;font-weight:900;border-radius:10px;padding:2px 8px;background:rgba(255,255,255,.85);font-size:15px}
+.locked{position:relative}
+.rl{border-radius:18px;font-size:20px;color:var(--zd)}
+/* 설명 먼저 (브리핑) */
+.brief{position:relative;background:#fff;border-radius:22px;border:3px solid var(--zc);margin:14px 0;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.bhead{background:var(--zc);color:#fff;font-weight:800;padding:10px 16px;font-size:18px}
+.bbody{padding:16px 18px}
+.bpanel{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:center}
+@media(max-width:760px){.bpanel{grid-template-columns:1fr}}
+.bart{background:linear-gradient(160deg,var(--zl),#fff);border-radius:18px;min-height:150px;display:flex;align-items:center;justify-content:center;font-size:54px;text-align:center;line-height:1.25;padding:10px;letter-spacing:2px}
+.btxt{font-size:21px;line-height:1.75;font-weight:600}
+.bdots{display:flex;gap:6px;justify-content:center;margin:12px 0 6px}
+.bdots i{width:12px;height:12px;border-radius:50%;background:#dfe5da;display:block}
+.bdots i.on{background:var(--zc)}
+.bsum{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:18px;font-weight:700}
+.gatebox{position:relative}
+.gatecover{position:absolute;inset:0;background:rgba(255,255,255,.9);border-radius:18px;z-index:4;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--zd);text-align:center;padding:20px;border:3px dashed var(--zc)}
+/* 줄 잇기 */
+.lines{position:relative;display:grid;grid-template-columns:1fr 120px 1fr;row-gap:8px;background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.08);border-top:8px solid var(--zc)}
+@media(max-width:760px){.lines{grid-template-columns:1fr 46px 1fr}}
+.lcol,.rcol{display:flex;flex-direction:column;gap:8px}
+.lcol{grid-column:1}.rcol{grid-column:3}
+.lines .fb{grid-column:1/-1}
+.lsvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.li,.ri{position:relative;border:2px solid #d6ddd0;background:#fbfdf9;border-radius:14px;padding:9px 12px;font-size:17px;font-weight:700;cursor:pointer;text-align:left;color:var(--ink);display:flex;align-items:center;gap:8px;min-height:52px}
+.li .ie,.ri .ie{font-size:26px}
+.li::after,.ri::before{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#9aa79a;border:3px solid #fff;box-shadow:0 0 0 2px #9aa79a}
+.li::after{right:-10px}.ri::before{left:-10px}
+.li.sel{border-color:var(--o);background:#fff3e3;box-shadow:0 0 0 3px #ffd7a8}
+.li.on,.ri.on{border-color:var(--g);background:var(--g2);cursor:default}
+.li.on::after,.ri.on::before{background:var(--g);box-shadow:0 0 0 2px var(--g)}
+/* 판정 카드 */
+.judge{position:relative;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;align-items:start;margin:12px 0}
+@media(max-width:760px){.judge{grid-template-columns:1fr 1fr}.jmid{grid-column:1/-1;grid-row:1}}
+.jpile{background:#fff;border-radius:18px;padding:12px;min-height:220px;border:3px dashed #cfd8c6}
+.jpile.jl{border-color:#e0a24a;background:#fff8ec}
+.jpile.jr{border-color:#5fb37f;background:#f0faf3}
+.jt{font-weight:800;font-size:17px;margin-bottom:8px;text-align:center;line-height:1.4}
+.jc{display:flex;flex-direction:column;gap:6px}
+.jmid{text-align:center}
+.jstack{position:relative;height:250px;margin-bottom:12px}
+.jcard{position:absolute;inset:0;background:#fff;border-radius:24px;box-shadow:0 10px 24px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transition:transform .45s,opacity .45s;border:3px solid var(--zl)}
+.jcard.back1{transform:translate(8px,8px) rotate(3deg);opacity:.6}
+.jcard.back2{transform:translate(16px,16px) rotate(6deg);opacity:.35}
+.jcard .je{font-size:84px;line-height:1.1}
+.jcard .jn{font-size:26px;font-weight:900;margin-top:8px}
+.jcard.fly0{transform:translate(-140%,30px) rotate(-18deg);opacity:0}
+.jcard.fly1{transform:translate(140%,30px) rotate(18deg);opacity:0}
+.jbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jbtns .btn{font-size:17px;padding:14px 10px;line-height:1.35}
+.jbtns .b0{background:#e0a24a!important}
+.jbtns .b1{background:#3f9a63!important}
+.jcount{font-weight:800;color:var(--sub);margin-bottom:6px}
+/* 빈칸 낱말 */
+.blanks{position:relative;background:#fff;border-radius:20px;padding:16px 18px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.08);border-top:8px solid var(--zc)}
+.bsent{font-size:21px;line-height:2.3;font-weight:600}
+.slot{display:inline-block;min-width:110px;border-bottom:3px solid var(--zc);background:var(--zl);border-radius:8px 8px 0 0;text-align:center;padding:0 10px;margin:0 3px;cursor:pointer;line-height:1.6;color:var(--zd);font-weight:800;vertical-align:middle}
+.slot.empty{color:transparent}
+.slot.fixed{background:var(--g2);border-color:var(--g);color:#17583a;cursor:default}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:12px;background:#f6f8f3;border-radius:14px}
+.tile{border:0;border-radius:12px;padding:9px 16px;font-size:19px;font-weight:800;background:#fff;box-shadow:0 3px 0 #c9d2c1;cursor:pointer;color:var(--ink)}
+.tile.used{visibility:hidden}
+/* 그림책 */
+.book{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.12);margin:12px 0}
+.btabs{display:flex;gap:0}
+.btabs button{flex:1;border:0;padding:12px;font-weight:800;font-size:17px;background:#eef1ea;color:var(--sub);cursor:pointer}
+.btabs button.on{background:#fff;color:var(--zd)}
+.btabs button.ok::after{content:" ✔";color:var(--g)}
+.bpage{display:grid;grid-template-columns:1.1fr 1fr;min-height:300px}
+@media(max-width:760px){.bpage{grid-template-columns:1fr}}
+.bscene{display:flex;align-items:center;justify-content:center;font-size:66px;line-height:1.25;text-align:center;padding:20px;letter-spacing:4px}
+.btext{padding:22px 24px;font-size:21px;line-height:1.8;font-weight:600;display:flex;flex-direction:column;justify-content:center;background:#fffdf7}
+.bfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:2px solid #f0ece0;background:#fffdf7}
+.bfoot .pn{font-weight:800;color:var(--sub)}
+/* 에너지 도시 */
+.city{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.city{grid-template-columns:1fr}}
+.csvg{width:100%;display:block;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.meter{height:22px;border-radius:999px;background:#e8ece4;overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#7cc98f,#f2c94c,#e0533d);transition:width .6s}
+.meths{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.meth{border-radius:14px;padding:10px;font-weight:800;font-size:15px;background:#f1f3ee;color:#8a948a;border:2px dashed #cfd8c6;line-height:1.4}
+.meth.lit{background:var(--zl);color:var(--zd);border:2px solid var(--zc)}
+.acts{position:relative;display:grid;gap:8px}
+.act{border:2px solid #d6ddd0;background:#fff;border-radius:14px;padding:10px 12px;font-size:17px;font-weight:700;cursor:pointer;text-align:left;display:flex;gap:10px;align-items:center;color:var(--ink)}
+.act .ie{font-size:26px}
+.act.done{background:var(--g2);border-color:var(--g);cursor:default}
+.mpick{background:#fff8e6;border:2px solid #f2c94c;border-radius:14px;padding:12px;margin:8px 0}
+.mpick .btn{margin:4px 4px 0 0;font-size:15px;padding:8px 10px}
+.spinb{animation:spin 1.6s linear infinite;transform-box:fill-box;transform-origin:center}
+/* 숨은 낭비 찾기 */
+.spot{position:relative}
+.spot svg{width:100%;display:block;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.12);background:#fff}
+.hs{cursor:pointer}
+.hs rect,.hs circle{fill:transparent}
+.found circle.ring{fill:none;stroke:#e0533d;stroke-width:6}
+.goodmark circle.ring{fill:none;stroke:#3f9a63;stroke-width:6;stroke-dasharray:10 6}
+.scount{display:flex;gap:6px;justify-content:center;margin:10px 0;font-size:30px}
+/* 구역 완료 */
+.stamp{width:190px;height:190px;border-radius:50%;margin:10px auto;border:8px double var(--zc);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--zd);font-weight:900;transform:rotate(-8deg);animation:stampin .6s cubic-bezier(.2,1.6,.4,1);background:#fff}
+.stamp .se{font-size:64px;line-height:1}
+.stamp .st{font-size:20px;margin-top:4px}
+@keyframes stampin{from{transform:scale(2.2) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
+.zmap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0;position:relative}
+@media(max-width:760px){.zmap{grid-template-columns:1fr}}
+.zc{border-radius:20px;padding:16px;color:#fff;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.zc .ze{font-size:46px}
+.zc b{display:block;font-size:22px;margin:4px 0}
+.zc span{font-size:15px;opacity:.92;line-height:1.5;display:block}
+.zc .zn{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px}
+.flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:6px;margin:12px 0}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg)}}
+.flow .ar{font-size:30px;text-align:center;color:var(--zc);font-weight:900}
+.fstep{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 0 var(--zl),0 4px 14px rgba(0,0,0,.06);border:2px solid var(--zl)}
+.fstep .fe{font-size:46px}
+.fstep b{display:block;font-size:19px;margin:4px 0}
+.fstep span{font-size:15px;color:var(--sub);line-height:1.5;display:block}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.vs .vsx{font-weight:900;font-size:24px;color:var(--sub)}
+.vcard{border-radius:18px;padding:14px;text-align:center;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.vcard .ve{font-size:50px}
+.narr{background:#f6f8f3;border-radius:12px;padding:8px 12px;font-weight:700;min-height:42px;margin:8px 0;font-size:17px}
+/* ===== 복습 탐험대 공통 ===== */
+body[data-z="4"]{--zc:#8e44ad;--zd:#5e2a75;--zl:#f1e6f7;--bg:#f7f1fa}
+.zmap{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.zmap{grid-template-columns:1fr 1fr}}
+.chs button{min-width:118px}
+.banner{position:relative;border-radius:24px;padding:26px 26px 22px;color:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.15)}
+.banner h1{margin:8px 0 6px;font-size:38px}
+.banner .lead{color:rgba(255,255,255,.93);margin:0;max-width:640px}
+.banner .tag{background:var(--y);color:#3d2f00}
+.banner .bem{position:absolute;right:18px;top:14px;font-size:58px;letter-spacing:6px;line-height:1.25;text-align:right;opacity:.95}
+@media(max-width:760px){.banner .bem{position:static;font-size:42px;text-align:left}}
+.sim{position:relative;background:#fff;border-radius:20px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 18px rgba(0,0,0,.08);border-top:8px solid var(--zc)}
+.simsvg{width:100%;display:block;border-radius:14px;background:#f7faff}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.ctl .btn{font-size:16px;padding:10px 14px}
+.ctl .btn.pick{outline:4px solid var(--y);outline-offset:1px}
+.tasks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.task{border-radius:999px;padding:5px 12px;font-weight:800;font-size:14px;background:#f0f2ed;color:#7d877d;border:2px dashed #cfd8c6}
+.task.ok{background:var(--g2);color:var(--g);border:2px solid var(--g)}
+.task.ok::before{content:"✔ "}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr 1fr}}
+.pcard{border:3px solid #dfe5da;background:#fff;border-radius:18px;padding:12px 8px;text-align:center;cursor:pointer;font-weight:800;font-size:16px;line-height:1.4;color:var(--ink)}
+.pcard .pe{font-size:40px;display:block}
+.pcard.on{border-color:var(--zc);background:var(--zl);box-shadow:0 0 0 3px var(--zl)}
+.pcard:disabled{opacity:.5;cursor:default}
+.namepick{background:#fff8e6;border:2px solid #f2c94c;border-radius:14px;padding:10px 12px;margin:8px 0}
+.namepick .btn{margin:4px 4px 0 0;font-size:16px;padding:8px 12px}
+.recrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}
+@media(max-width:760px){.recrow{grid-template-columns:repeat(3,1fr)}}
+.rec{background:#f3f5fb;border:2px dashed #c9d0e6;border-radius:14px;padding:6px;text-align:center;font-size:13px;font-weight:800;color:#8a93a3;min-height:118px}
+.rec svg{width:64px;height:64px;display:block;margin:2px auto}
+.rec.ok{background:#fff;border:2px solid var(--zc);color:var(--zd)}
+.simsvg{max-height:380px}
+
+body[data-z="1"]{--zc:#d9822b;--zd:#9a5512;--zl:#fcecd9;--bg:#fdf5ec}
+body[data-z="2"]{--zc:#2f80d1;--zd:#1d5a9a;--zl:#e2effc;--bg:#eef5fd}
+body[data-z="3"]{--zc:#8e44ad;--zd:#5e2a75;--zl:#f1e6f7;--bg:#f7f1fa}
+body[data-z="4"]{--zc:#16a085;--zd:#0e6b59;--zl:#dff5ef;--bg:#eef9f5}
+body{font-size:19px}
+.btxt{font-size:22px}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔎 3학년 과학 <span>복습 탐험대</span></div>
+  <div class="chs" id="chs"></div>
+  <button class="reset" id="reset" title="처음부터">⟲ 처음부터</button>
+</header>
+<main id="app"></main>
+<div class="navbar">
+  <button class="btn ghost sm" id="prev">← 이전</button>
+  <div class="msg" id="msg"></div>
+  <button class="btn" id="next">다음 →</button>
+</div>
+<script>
+const KEY='sci3-2-review-v1';
+const T=new URLSearchParams(location.search).has('t');
+function fresh(){return {i:0,max:0,done:{},q:{},ret:null,data:{}};}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){S=fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+function h(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function ws(n,html){return `<div class="ws"><b class="t">✏️ 학습지 ${n}번</b>${html}</div>`;}
+let timers=[];
+const app=$('#app'),nextBtn=$('#next'),prevBtn=$('#prev'),msgEl=$('#msg');
+const CH=[{n:1,name:'물질 마을',e:'🧱',sub:'물체와 물질',c:'#d9822b'},{n:2,name:'바다 섬',e:'🌊',sub:'지구와 바다',c:'#2f80d1'},{n:3,name:'소리 동굴',e:'🎵',sub:'소리의 성질',c:'#8e44ad'},{n:4,name:'건강 마을',e:'🧼',sub:'감염병과 건강한 생활',c:'#16a085'}];
+const KIND={read:['📖','읽기'],play:['🎮','활동'],lab:['🔬','실험'],quiz:['🏅','도전'],write:['✏️','쓰기'],story:['📚','이야기']};
+let curZ=1;
+function head(kind,title,pg){const z=CH[(curZ||1)-1];return `<div class="shead"><div class="sic">${KIND[kind][0]}</div><div><div class="smeta"><span class="zb">${z.e} ${z.name}</span><span class="kb">${KIND[kind][1]}</span>${pg?`<span class="pgb">교과서 ${pg}쪽</span>`:''}</div><h2>${title}</h2></div></div>`;}
+function say(t){return `<div class="say"><div class="av">🦉</div><div class="bub">${t}</div></div>`;}
+function lockT(lock,sec,txt,done){let n=sec;lock.classList.remove('hide');const f=()=>lock.textContent=`${txt}… ${n}`;f();const t=setInterval(()=>{n--;f();if(n<=0){clearInterval(t);lock.classList.add('hide');done&&done();}},1000);timers.push(t);}
+
+/* ---------- components ---------- */
+function modal(html,wait,onClose){
+  const m=h(`<div class="modal"><div class="mbox">${html}<div class="mfoot"><button class="btn mclose"></button></div></div></div>`);
+  document.body.append(m);const b=$('.mclose',m);let n=wait||0;
+  const upd=()=>{if(n>0){b.disabled=true;b.textContent=`읽는 중… ${n}`;}else{b.disabled=false;b.textContent='다 읽었어요 ✔';}};
+  upd();const t=setInterval(()=>{n--;upd();if(n<=0)clearInterval(t);},1000);
+  b.onclick=()=>{clearInterval(t);m.remove();onClose&&onClose();};
+}
+function quiz(el,c,step,qs){
+  const st=S.q[step.id]||(S.q[step.id]={k:0,tries:0});
+  const box=h('<div class="quiz"><div class="qbody"></div><div class="lock hide"></div></div>');el.append(box);
+  const body=$('.qbody',box),lock=$('.lock',box);
+  if(st.k<qs.length)c.wait('quiz');
+  function show(keepFb){
+    if(st.k>=qs.length){body.innerHTML='<div class="qdone">✅ 문제를 모두 해결했어요! 다음으로 넘어가요.</div>';c.ok('quiz');c.msg('');return;}
+    const q=qs[st.k];const oldFb=keepFb?$('.fb',body).innerHTML:'';
+    body.innerHTML=`<div class="qhead">도전 ${st.k+1} / ${qs.length}<span class="qtag">${q.ox?'O · X':'골라요'}</span></div><div class="qq">${q.q}</div><div class="opts"></div><div class="fb">${oldFb}</div>`;
+    if(q.ox){const ob=$('.opts',body);ob.className='oxbtns';[['⭕','맞아요'],['❌','틀려요']].forEach((x,k)=>{const b=h(`<button class="oxb opt">${x[0]}<small>${x[1]}</small></button>`);b.onclick=()=>pick((k===0)===(q.ox==='O')?0:1,b);ob.append(b);});}
+    else shuffle(q.o.map((t,i)=>({t,i}))).forEach((o,k)=>{const b=h(`<button class="opt"><span class="ol">${'가나다라마'[k]}</span><span>${o.t}</span></button>`);b.onclick=()=>pick(o.i,b);$('.opts',body).append(b);});
+    c.msg(`도전 ${st.k+1}/${qs.length} — 차분히 생각해서 골라요`);
+  }
+  function pick(i,b){
+    const q=qs[st.k],fb=$('.fb',body);
+    $$('.opt',body).forEach(x=>x.disabled=true);
+    if(i===0){
+      b.classList.add('right');st.k++;st.tries=0;save();
+      fb.innerHTML=`<div class="fbbox ok"><span class="okc">⭕ 맞아요!</span> ${q.ex}<div style="margin-top:10px"><button class="btn sm nx">${st.k<qs.length?'다음 문제 →':'완료 ✔'}</button></div></div>`;
+      $('.nx',fb).onclick=()=>show(false);
+    }else{
+      st.tries++;save();
+      if(st.tries>=2){
+        fb.innerHTML=`<div class="fbbox back"><b>두 번 틀렸어요.</b> 설명을 다시 읽고 와서 풀어요. (보기는 다시 섞여요)<div style="margin-top:10px"><button class="btn sm y gb">📖 설명 다시 보러 가기</button></div></div>`;
+        $('.gb',fb).onclick=()=>{st.tries=0;S.ret=S.i;save();go(STEPS.findIndex(s=>s.id===q.back));};
+        c.msg('설명을 다시 읽고 돌아와요');
+      }else{
+        fb.innerHTML=`<div class="fbbox no"><span class="noc">🤔 다시 생각해 봐요.</span> 힌트: ${q.h}</div>`;
+        let n=6;lock.classList.remove('hide');lock.textContent=`힌트를 읽고 생각해 봐요… ${n}`;
+        const t=setInterval(()=>{n--;lock.textContent=`힌트를 읽고 생각해 봐요… ${n}`;if(n<=0){clearInterval(t);lock.classList.add('hide');show(true);}},1000);timers.push(t);
+      }
+    }
+  }
+  show(false);
+}
+function sorter(el,c,cfg){
+  const st=S.data[cfg.key]||(S.data[cfg.key]={placed:[],miss:0});
+  const wrap=h(`<div class="sorter ${cfg.cls||''}"><div class="small" style="margin-bottom:6px">1번 카드를 하나 누르고 → 2번 알맞은 칸을 눌러요.</div><div class="items"></div><div class="bins"></div><div class="fb"></div><div class="lock hide"></div></div>`);el.append(wrap);
+  const itemsEl=$('.items',wrap),binsEl=$('.bins',wrap),fb=$('.fb',wrap),lock=$('.lock',wrap);let sel=null;
+  cfg.bins.forEach((b,bi)=>{const be=h(`<div class="bin" data-b="${bi}"><div class="bt">${b}</div><div class="bc"></div></div>`);be.onclick=()=>drop(bi);binsEl.append(be);});
+  shuffle(cfg.items.map((_,i)=>i)).forEach(i=>{const it=cfg.items[i];const ie=h(`<button class="item" data-i="${i}"><span class="ie">${it.e||''}</span><span>${it.t}</span></button>`);ie.onclick=()=>{$$('.item.sel',wrap).forEach(x=>x.classList.remove('sel'));ie.classList.add('sel');sel=i;fb.innerHTML='';};itemsEl.append(ie);});
+  st.placed.forEach(i=>place(i));
+  function place(i){const it=cfg.items[i];const ie=$(`.item[data-i="${i}"]`,wrap);if(ie)ie.remove();$(`.bin[data-b="${it.b}"] .bc`,wrap).append(h(`<span class="chip">${it.e||''} ${it.s||it.t}</span>`));}
+  function drop(bi){
+    if(sel==null){fb.innerHTML='<span class="noc">먼저 위에서 카드를 하나 골라요.</span>';return;}
+    const it=cfg.items[sel];
+    if(it.b===bi){st.placed.push(sel);place(sel);fb.innerHTML=`<span class="okc">⭕ 맞아요!</span> ${it.why||''}`;sel=null;save();check();}
+    else{st.miss++;save();const ie=$(`.item[data-i="${sel}"]`,wrap);ie.classList.remove('shake');void ie.offsetWidth;ie.classList.add('shake');
+      fb.innerHTML=`<span class="noc">🤔 다시 생각해 봐요.</span> ${it.h||cfg.hint||''}`;
+      if(st.miss%3===0){let n=8;lock.classList.remove('hide');const f=()=>lock.textContent=`잠깐! 너무 빨리 고르고 있어요. 설명을 떠올리며 천천히 생각해요… ${n}`;f();const t=setInterval(()=>{n--;f();if(n<=0){clearInterval(t);lock.classList.add('hide');}},1000);timers.push(t);}
+    }
+  }
+  function check(){const n=st.placed.length,tot=cfg.items.length;c.msg(n<tot?`${cfg.label||'카드 정리'} ${n}/${tot}`:'');if(n>=tot)c.ok('sort'+cfg.key);}
+  c.wait('sort'+cfg.key);check();
+}
+function explorer(el,c,cfg){
+  const st=S.data[cfg.key]||(S.data[cfg.key]={open:[]});
+  let g=null;
+  if(!cfg.nogrid){g=h(`<div class="xgrid cols${cfg.cols||3}"></div>`);el.append(g);
+    cfg.cards.forEach((cd,i)=>{const b=h(`<button class="xcard">${cd.img?`<img src="${cd.img}" alt="" loading="lazy">`:`<div class="xe">${cd.e}</div>`}<div class="xt">${cd.t}</div><div class="xs">${st.open.includes(i)?'✔ 읽었어요':'눌러서 읽기'}</div></button>`);b.onclick=()=>open(i,b);g.append(b);if(st.open.includes(i))b.classList.add('seen');});}
+  function open(i,b){const cd=cfg.cards[i];
+    modal(`<div class="mhead">${cd.img?`<img src="${cd.img}" alt="">`:''}<h3>${cd.img?'':(cd.e||'')+' '}${cd.t}</h3></div><div class="mbody">${cd.body}</div>${cd.credit?`<div class="credit">사진: ${cd.credit}</div>`:''}`,(st.open.includes(i)&&S.ret==null)?0:(cd.wait||7),()=>{
+      if(!st.open.includes(i)){st.open.push(i);save();}
+      if(b){b.classList.add('seen');const xs=$('.xs',b);if(xs)xs.textContent='✔ 읽었어요';}
+      check();});}
+  function check(){const n=st.open.length,t=cfg.cards.length;c.msg(n<t?`${cfg.label||'카드'} ${n}/${t} 읽음 — 모두 열어 읽어요`:'');if(n>=t)c.ok('x'+cfg.key);}
+  c.wait('x'+cfg.key);check();
+  return {open,st};
+}
+function checklist(el,c,key,items){
+  const st=S.data[key]||(S.data[key]=[]);
+  const box=h(`<div class="card checks"></div>`);el.append(box);
+  items.forEach((t,i)=>{const l=h(`<label><input type="checkbox" ${st.includes(i)?'checked':''}> ${t}</label>`);$('input',l).onchange=e=>{const k=st.indexOf(i);if(e.target.checked&&k<0)st.push(i);if(!e.target.checked&&k>=0)st.splice(k,1);save();chk();};box.append(l);});
+  function chk(){if(st.length>=items.length){c.ok('chk');c.msg('');}else{c.wait('chk');c.msg(`스스로 확인 ${st.length}/${items.length}`);}}
+  c.wait('chk');chk();
+}
+
+/* 설명 먼저 → 확인 문제 → 예상 → 활동 열림 */
+function brief(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={p:0,ck:0,pred:null,tries:0});
+ const box=h(`<div class="brief"><div class="bhead">🔎 ${cfg.title||'실험 전에 먼저 알아봐요'}</div><div class="bbody"></div><div class="lock hide"></div></div>`);el.append(box);
+ const body=$('.bbody',box),lock=$('.lock',box);
+ const done=()=>T||(st.ck&&(!cfg.pred||st.pred!=null));
+ const cover=cfg.target?h(`<div class="gatecover">🔒 위의 설명을 끝까지 읽고<br>확인 문제를 풀면 열려요</div>`):null;
+ if(cover){cfg.target.classList.add('gatebox');cfg.target.append(cover);}
+ function draw(){
+  if(done()){
+   body.innerHTML=`<div class="bsum">✅ 설명 확인 끝! ${cfg.pred&&st.pred!=null?`<span>내 예상: <b style="color:var(--zd)">${cfg.pred.o[st.pred]}</b></span>`:''}<button class="btn sm ghost" id="bre">📖 설명 다시 보기</button></div>`;
+   $('#bre',body).onclick=()=>panels(0,true);
+   if(cover)cover.remove();c.ok('brief');c.msg('');cfg.open&&cfg.open(st.pred);return;}
+  c.wait('brief');
+  if(st.p<cfg.panels.length)panels(st.p,false);else if(!st.ck)check();else pred();
+ }
+ function panels(i,review){
+  const p=cfg.panels[i],last=i===cfg.panels.length-1;
+  body.innerHTML=`<div class="bpanel"><div class="bart"><div>${p.art}</div></div><div class="btxt">${p.t}</div></div><div class="bdots">${cfg.panels.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><div style="text-align:right"><button class="btn bnx"></button></div>`;
+  const b=$('.bnx',body);let n=review?0:(p.wait||6);
+  const upd=()=>{if(n>0){b.disabled=true;b.textContent=`읽는 중… ${n}`;}else{b.disabled=false;b.textContent=last?(review?'다 봤어요 ✔':'확인 문제 풀기 →'):'다음 설명 ▶';}};upd();
+  const t=setInterval(()=>{n--;upd();if(n<=0)clearInterval(t);},1000);timers.push(t);
+  b.onclick=()=>{clearInterval(t);if(review){if(last)draw();else panels(i+1,true);return;}st.p=i+1;save();draw();};
+  if(!review)c.msg(`설명 ${i+1}/${cfg.panels.length} — 설명을 다 읽어야 실험을 할 수 있어요`);
+ }
+ function check(keep){
+  const q=cfg.check;const old=keep||'';
+  body.innerHTML=`<div class="qhead">설명 확인 문제<span class="qtag">맞혀야 열려요</span></div><div class="qq">${q.q}</div><div class="opts"></div><div class="fb">${old}</div>`;
+  shuffle(q.o.map((t,i)=>({t,i}))).forEach((o,k)=>{const b=h(`<button class="opt"><span class="ol">${'가나다라'[k]}</span><span>${o.t}</span></button>`);b.onclick=()=>pick(o.i);$('.opts',body).append(b);});
+  c.msg('설명을 잘 읽었는지 확인해요');
+  function pick(i){const fb=$('.fb',body);$$('.opt',body).forEach(x=>x.disabled=true);
+   if(i===0){st.ck=1;st.tries=0;save();draw();return;}
+   st.tries++;save();
+   if(st.tries>=2){st.tries=0;st.p=0;save();fb.innerHTML=`<div class="fbbox back"><b>두 번 틀렸어요.</b> 설명을 처음부터 다시 읽어요.</div>`;lockT(lock,4,'설명으로 돌아가요',draw);return;}
+   const msg=`<div class="fbbox no"><span class="noc">🤔 다시 생각해 봐요.</span> 힌트: ${q.h}</div>`;fb.innerHTML=msg;
+   lockT(lock,5,'힌트를 읽고 생각해 봐요',()=>check(msg));}
+ }
+ function pred(){const q=cfg.pred;
+  body.innerHTML=`<div class="qhead">🤔 예상하기<span class="qtag">정답은 없어요</span></div><div class="qq">${q.q}</div><div class="opts">${q.o.map((t,i)=>`<button class="opt" data-i="${i}"><span class="ol">${'가나다라'[i]}</span><span>${t}</span></button>`).join('')}</div>`;
+  $$('.opt',body).forEach(b=>b.onclick=()=>{st.pred=+b.dataset.i;save();draw();});c.msg('결과를 먼저 예상해 봐요');}
+ draw();return st;
+}
+/* 설명을 읽는 동안 활동 잠그기 */
+function readLock(box,key,sec,txt){
+ if(T||S.data['rl_'+key])return;
+ const ov=h(`<div class="gatecover"></div>`);box.classList.add('gatebox');box.append(ov);let n=sec;
+ const f=()=>ov.innerHTML=`🔒 ${txt||'위의 설명을 먼저 읽어요'}<br>${n}초 뒤에 열려요`;f();
+ const t=setInterval(()=>{n--;f();if(n<=0){clearInterval(t);ov.remove();S.data['rl_'+key]=1;save();}},1000);timers.push(t);
+}
+/* 줄 잇기 */
+function lines(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={done:[],miss:0});
+ if(!st.order){st.order=shuffle(cfg.items.map((_,i)=>i));save();}
+ const w=h(`<div class="lines"><svg class="lsvg"></svg><div class="lcol"></div><div class="rcol"></div><div class="fb"></div><div class="lock hide"></div></div>`);el.append(w);
+ const L=$('.lcol',w),R=$('.rcol',w),svg=$('.lsvg',w),fb=$('.fb',w),lock=$('.lock',w);let sel=null;
+ const COL=['#2e9b5f','#2f80d1','#e8663d','#9b59b6','#d4a017','#16a085','#c0392b','#5d6d7e'];
+ st.order.forEach(i=>{const it=cfg.items[i];const b=h(`<button class="li" data-i="${i}"><span class="ie">${it.e}</span><span>${it.t}</span></button>`);
+  b.onclick=()=>{if(st.done.includes(i))return;$$('.li.sel',w).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=i;fb.innerHTML='';};L.append(b);});
+ cfg.right.forEach((r,ri)=>{const b=h(`<button class="ri" data-r="${ri}">${r}</button>`);b.onclick=()=>pick(ri,b);R.append(b);});
+ function pick(ri){
+  if(sel==null){fb.innerHTML='<span class="noc">먼저 왼쪽 장면을 하나 눌러요.</span>';return;}
+  const it=cfg.items[sel];
+  if(it.r===ri){st.done.push(sel);save();fb.innerHTML=`<span class="okc">⭕ 맞아요!</span> ${it.why||''}`;sel=null;mark();check();}
+  else{st.miss++;save();const b=$(`.li[data-i="${sel}"]`,w);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+   fb.innerHTML=`<span class="noc">🤔 다시 생각해 봐요.</span> ${it.h||''}`;
+   if(st.miss%3===0)lockT(lock,8,'잠깐! 너무 빨리 고르고 있어요. 장면을 천천히 다시 읽어요');}
+ }
+ function mark(){$$('.li,.ri',w).forEach(x=>x.classList.remove('on','sel'));
+  st.done.forEach(i=>{$(`.li[data-i="${i}"]`,w).classList.add('on');$(`.ri[data-r="${cfg.items[i].r}"]`,w).classList.add('on');});draw();}
+ function draw(){const W=w.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${W.width} ${W.height}`);
+  svg.innerHTML=st.done.map((i,k)=>{const a=$(`.li[data-i="${i}"]`,w).getBoundingClientRect(),b=$(`.ri[data-r="${cfg.items[i].r}"]`,w).getBoundingClientRect();
+   const x1=a.right-W.left+2,y1=a.top+a.height/2-W.top,x2=b.left-W.left-2,y2=b.top+b.height/2-W.top;
+   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL[i%COL.length]}" stroke-width="5" stroke-linecap="round"/>`;}).join('');}
+ function check(){const n=st.done.length,t=cfg.items.length;c.msg(n<t?`줄 잇기 ${n}/${t}`:'');if(n>=t)c.ok('ln'+cfg.key);}
+ c.wait('ln'+cfg.key);requestAnimationFrame(mark);check();
+ const ro=new ResizeObserver(()=>draw());ro.observe(w);
+}
+/* 판정 카드: 한 장씩 보고 왼쪽/오른쪽 */
+function judge(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={k:0,miss:0});
+ if(!st.order){st.order=shuffle(cfg.items.map((_,i)=>i));save();}
+ const w=h(`<div class="judge"><div class="jpile jl"><div class="jt">${cfg.bins[0]}</div><div class="jc"></div></div><div class="jmid"><div class="jcount"></div><div class="jstack"></div><div class="jbtns"><button class="btn b0">◀ ${cfg.short[0]}</button><button class="btn b1">${cfg.short[1]} ▶</button></div><div class="fb"></div></div><div class="jpile jr"><div class="jt">${cfg.bins[1]}</div><div class="jc"></div></div><div class="lock hide"></div></div>`);el.append(w);
+ const stack=$('.jstack',w),fb=$('.fb',w),lock=$('.lock',w),b0=$('.b0',w),b1=$('.b1',w);let busy=false;
+ function piles(){$$('.jc',w).forEach(x=>x.innerHTML='');st.order.slice(0,st.k).forEach(i=>{const it=cfg.items[i];$$('.jc',w)[it.b].append(h(`<span class="chip">${it.e} ${it.t}</span>`));});}
+ function show(){piles();stack.innerHTML='';const left=st.order.length-st.k;
+  $('.jcount',w).textContent=left>0?`남은 카드 ${left}장`:'';
+  if(left<=0){stack.innerHTML='<div class="jcard"><div class="je">🎉</div><div class="jn">판정 끝!</div></div>';b0.disabled=b1.disabled=true;c.ok('jd'+cfg.key);c.msg('');return;}
+  for(let d=Math.min(2,left-1);d>=1;d--)stack.append(h(`<div class="jcard back${d}"></div>`));
+  const it=cfg.items[st.order[st.k]];stack.append(h(`<div class="jcard top"><div class="je">${it.e}</div><div class="jn">${it.t}</div>${it.d?`<div class="small" style="font-size:16px;margin-top:6px">${it.d}</div>`:''}</div>`));
+  b0.disabled=b1.disabled=false;c.msg(`판정 카드 ${st.k}/${st.order.length}`);}
+ function pick(b){if(busy)return;const it=cfg.items[st.order[st.k]],card=$('.jcard.top',stack);
+  if(it.b===b){busy=true;b0.disabled=b1.disabled=true;card.classList.add('fly'+b);
+   fb.innerHTML=`<div class="fbbox ok" style="text-align:left"><span class="okc">⭕ 맞아요!</span> ${it.why}<div style="margin-top:8px;text-align:right"><button class="btn sm jn2" disabled>읽는 중… 3</button></div></div>`;
+   const nb=$('.jn2',fb);let n=3;const t=setInterval(()=>{n--;if(n>0)nb.textContent=`읽는 중… ${n}`;else{clearInterval(t);nb.disabled=false;nb.textContent='다음 카드 ▶';}},1000);timers.push(t);
+   nb.onclick=()=>{st.k++;save();fb.innerHTML='';busy=false;show();};}
+  else{st.miss++;save();card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+   fb.innerHTML=`<div class="fbbox no" style="text-align:left"><span class="noc">🤔 다시 생각해 봐요.</span> ${it.h}</div>`;
+   b0.disabled=b1.disabled=true;let n=5;const t=setInterval(()=>{n--;if(n<=0){clearInterval(t);b0.disabled=b1.disabled=false;}},1000);timers.push(t);}}
+ b0.onclick=()=>pick(0);b1.onclick=()=>pick(1);
+ c.wait('jd'+cfg.key);show();
+}
+/* 빈칸 낱말 채우기 */
+function blanks(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={ok:0,miss:0});
+ const ans=[];const html=cfg.text.replace(/\[(.+?)\]/g,(_,a)=>{ans.push(a);return `<span class="slot empty" data-s="${ans.length-1}">　</span>`;});
+ const w=h(`<div class="blanks"><div class="qhead">빈칸 도전<span class="qtag">낱말 카드를 눌러 채워요</span></div><div class="bsent">${html}</div><div class="bank"></div><div style="text-align:right"><button class="btn bchk" disabled>확인하기 ✔</button></div><div class="fb"></div><div class="lock hide"></div></div>`);el.append(w);
+ const bank=$('.bank',w),fb=$('.fb',w),lock=$('.lock',w),chk=$('.bchk',w);const fill={};const fixed=new Set();
+ const tiles=shuffle(ans.concat(cfg.extra||[]));
+ tiles.forEach((t,ti)=>{const b=h(`<button class="tile" data-t="${ti}">${t}</button>`);b.onclick=()=>{const s=$$('.slot',w).find(x=>fill[x.dataset.s]==null&&!fixed.has(+x.dataset.s));if(!s)return;fill[s.dataset.s]=ti;b.classList.add('used');draw();};bank.append(b);});
+ $$('.slot',w).forEach(s=>s.onclick=()=>{const k=s.dataset.s;if(fixed.has(+k)||fill[k]==null)return;$(`.tile[data-t="${fill[k]}"]`,w).classList.remove('used');delete fill[k];draw();});
+ function draw(){$$('.slot',w).forEach(s=>{const k=+s.dataset.s;if(fixed.has(k)){s.className='slot fixed';s.textContent=ans[k];}else if(fill[k]!=null){s.className='slot';s.textContent=tiles[fill[k]];}else{s.className='slot empty';s.textContent='　';}});
+  chk.disabled=!$$('.slot',w).every(s=>fixed.has(+s.dataset.s)||fill[s.dataset.s]!=null)||fixed.size===ans.length;}
+ chk.onclick=()=>{let wrong=0;$$('.slot',w).forEach(s=>{const k=+s.dataset.s;if(fixed.has(k))return;if(tiles[fill[k]]===ans[k]){fixed.add(k);}else{wrong++;$(`.tile[data-t="${fill[k]}"]`,w).classList.remove('used');delete fill[k];}});
+  draw();$$('.slot.empty',w).forEach(x=>{void x.offsetWidth;x.classList.add('shake');});
+  if(!wrong){st.ok=1;save();bank.remove();chk.remove();fb.innerHTML=`<div class="fbbox ok"><span class="okc">⭕ 모두 맞았어요!</span> ${cfg.ex||''}</div>`;c.ok('bl'+cfg.key);c.msg('');return;}
+  st.miss++;save();fb.innerHTML=`<div class="fbbox no"><span class="noc">🤔 ${wrong}칸이 틀렸어요.</span> 맞은 칸은 초록색으로 고정돼요. 힌트: ${cfg.h}</div>`;
+  if(st.miss>=2)lockT(lock,8,'설명을 떠올리며 천천히 생각해 봐요');};
+ if(st.ok){ans.forEach((_,k)=>fixed.add(k));bank.remove();chk.remove();draw();fb.innerHTML=`<div class="fbbox ok"><span class="okc">⭕ 모두 맞았어요!</span> ${cfg.ex||''}</div>`;}
+ else{c.wait('bl'+cfg.key);c.msg('빈칸을 채우고 확인해요');}
+ draw();
+}
+/* 그림책 */
+function book(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={cur:0,pg:0,max:{},read:[]});
+ const w=h(`<div class="book"><div class="btabs"></div><div class="bpage"><div class="bscene"></div><div class="btext"></div></div><div class="bfoot"><button class="btn sm ghost bpv">◀ 앞 장</button><span class="pn"></span><button class="btn sm bnx"></button></div></div>`);el.append(w);
+ const tabs=$('.btabs',w),scene=$('.bscene',w),text=$('.btext',w),pv=$('.bpv',w),nx=$('.bnx',w),pn=$('.pn',w);let t=null;
+ function draw(){clearInterval(t);
+  tabs.innerHTML='';cfg.stories.forEach((s,i)=>{const b=h(`<button class="${i===st.cur?'on':''} ${st.read.includes(i)?'ok':''}">${s.t}</button>`);b.onclick=()=>{st.cur=i;st.pg=0;save();draw();};tabs.append(b);});
+  const s=cfg.stories[st.cur],p=s.pages[st.pg],last=st.pg===s.pages.length-1;
+  scene.style.background=p.bg||s.bg;scene.innerHTML=`<div>${p.art}</div>`;text.innerHTML=p.txt;pn.textContent=`${st.pg+1} / ${s.pages.length}`;
+  pv.style.visibility=st.pg>0?'visible':'hidden';
+  const seen=(st.max[st.cur]||0)>st.pg||st.read.includes(st.cur);let n=seen?0:(p.wait||6);
+  const lbl=()=>last?(st.cur<cfg.stories.length-1?'다음 이야기 ▶':'다 읽었어요 ✔'):'다음 장 ▶';
+  const upd=()=>{if(n>0){nx.disabled=true;nx.textContent=`읽는 중… ${n}`;}else{nx.disabled=false;nx.textContent=lbl();}};upd();
+  t=setInterval(()=>{n--;upd();if(n<=0)clearInterval(t);},1000);timers.push(t);
+  check();}
+ pv.onclick=()=>{st.pg--;save();draw();};
+ nx.onclick=()=>{const s=cfg.stories[st.cur];st.max[st.cur]=Math.max(st.max[st.cur]||0,st.pg+1);
+  if(st.pg<s.pages.length-1){st.pg++;}else{if(!st.read.includes(st.cur))st.read.push(st.cur);const nr=cfg.stories.findIndex((_,i)=>!st.read.includes(i));if(nr>=0){st.cur=nr;st.pg=0;}}
+  save();draw();};
+ function check(){const n=st.read.length,tot=cfg.stories.length;c.msg(n<tot?`이야기 ${n}/${tot} 읽음 — 끝까지 넘겨 읽어요`:'');if(n>=tot)c.ok('bk'+cfg.key);}
+ c.wait('bk'+cfg.key);draw();
+}
+
+/* ---------- 복습 탐험대 공통 ---------- */
+const STEPS=[];const S_=o=>STEPS.push(o);
+function startScreen(el,c,o){
+ el.innerHTML=`<div class="banner" style="background:linear-gradient(135deg,${o.c1},${o.c2})"><div class="bem">${o.art}</div><span class="tag">${o.tag}</span><h1>${o.title}</h1><div class="lead">${o.lead}</div></div>
+ <div class="zmap">${CH.map(x=>`<div class="zc" style="background:${x.c}"><span class="zn">구역 ${x.n}</span><div class="ze">${x.e}</div><b>${x.name}</b><span>${x.sub}</span></div>`).join('')}</div>
+ ${say(o.say)}`;
+ c.timer(o.wait||8);
+}
+/* 할 일 표시 */
+function taskBar(box,list,st){box.innerHTML=list.map(t=>`<span class="task ${st[t[0]]?'ok':''}">${t[1]}</span>`).join('');return list.every(t=>st[t[0]]);}
+/* 정해진 시드의 난수 */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* 소리 */
+let AC=null;
+function tone(freq,dur,vol,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(vol,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+dur);}catch(e){}}
+/* 약속 고르기 (정답 없음) */
+function pledge(el,c,cfg){
+ const st=S.data[cfg.key]||(S.data[cfg.key]={sel:[],done:0});
+ const w=h(`<div class="sim"><div class="pgrid"></div><div style="text-align:right"><button class="btn y pgo" disabled></button></div><div class="fb"></div></div>`);el.append(w);
+ const grid=$('.pgrid',w),go_=$('.pgo',w),fb=$('.fb',w);
+ function draw(){grid.innerHTML='';cfg.cards.forEach((t,i)=>{const on=st.sel.includes(i);const b=h(`<button class="pcard ${on?'on':''}" ${st.done?'disabled':''}><span class="pe">${t[0]}</span>${t[1]}</button>`);
+   b.onclick=()=>{const k=st.sel.indexOf(i);if(k>=0)st.sel.splice(k,1);else if(st.sel.length<cfg.n)st.sel.push(i);else{fb.innerHTML=`<span class="noc">${cfg.n}개까지만 고를 수 있어요. 다른 것을 빼고 골라요.</span>`;return;}fb.innerHTML='';save();draw();};grid.append(b);});
+  go_.disabled=st.sel.length!==cfg.n||st.done;go_.textContent=st.done?'✔ 약속했어요':`${cfg.btn} (${st.sel.length}/${cfg.n})`;
+  if(st.done){fb.innerHTML=`<div class="fbbox ok"><b>${cfg.okTxt}</b><br>${st.sel.map(i=>cfg.cards[i][0]+' '+cfg.cards[i][1]).join(' · ')}</div>`;c.ok('pl');c.msg('');}
+  else c.msg(`마음에 드는 것을 ${cfg.n}개 골라요`);}
+ go_.onclick=()=>{st.done=1;save();draw();};
+ c.wait('pl');draw();
+}
+
+//@title 3학년 과학 복습 탐험대
+//@logo 🔎 3학년 과학 <span>복습 탐험대</span>
+//@key sci3-2-review-v1
+//@emoji 🔎
+//@ch [{n:1,name:'물질 마을',e:'🧱',sub:'물체와 물질',c:'#d9822b'},{n:2,name:'바다 섬',e:'🌊',sub:'지구와 바다',c:'#2f80d1'},{n:3,name:'소리 동굴',e:'🎵',sub:'소리의 성질',c:'#8e44ad'},{n:4,name:'건강 마을',e:'🧼',sub:'감염병과 건강한 생활',c:'#16a085'}]
+/* ---------- 3-2 steps ---------- */
+S_({id:'start',ch:0,next:'탐험 시작 →',render(el,c){
+ startScreen(el,c,{c1:'#d9822b',c2:'#8e44ad',art:'🧱🌊<br>🎵🧼',tag:'3학년 과학 2학기 복습',title:'과학 복습 탐험대',
+  lead:'2학기에 배운 네 단원을 다시 탐험해요. 실험도 하고, 퀴즈도 풀고, 학습지도 채워요!',
+  say:'안녕! 나는 안내를 맡은 부엉이야. 🦉<ol class="how" style="margin-top:4px"><li>화면을 차례대로 읽어. 다 읽어야 <b>다음</b> 버튼이 켜져.</li><li><b>✏️ 학습지 ○번</b>이 나오면 학습지 같은 번호에 써.</li><li><b>실험은 설명을 먼저 읽고</b> 확인 문제를 맞혀야 시작할 수 있어.</li><li>틀리면 <b>힌트</b>가 나와. 두 번 틀리면 설명을 다시 읽고 와야 해.</li></ol>'});
+}});
+
+/* ===== 구역 1 물질 마을 ===== */
+S_({id:'m1',ch:1,render(el,c){
+ el.innerHTML=`${head('read','물체와 물질, 다시 떠올리기')}
+ ${say('컵, 의자, 연필… 이런 것을 무엇이라고 했지? 그리고 그것을 만든 재료는?')}
+ <div class="concept"><b>물체</b>: 모양이 있고 공간을 차지하는 것 (컵, 의자, 연필)<br><b>물질</b>: 물체를 이루는 재료 (나무, 철, 유리, 플라스틱)</div>
+ <h3>🔍 물질마다 성질이 달라요</h3>
+ <div class="rtiles">
+ <div class="rtile"><div class="re">🪵</div><b>나무</b><span>고유한 향과 무늬가 있고 물에 젖어요</span></div>
+ <div class="rtile"><div class="re">🔩</div><b>철</b><span>단단하고 무거우며 표면이 반짝거려요</span></div>
+ <div class="rtile"><div class="re">🥛</div><b>유리</b><span>투명하고 잘 깨져요</span></div>
+ <div class="rtile"><div class="re">🧴</div><b>플라스틱</b><span>가볍고, 모양과 색깔을 다양하게 만들 수 있어요</span></div></div>`;
+ c.timer(20);
+}});
+S_({id:'m2',ch:1,render(el,c){
+ el.innerHTML=`${head('play','판정 카드: 물체일까, 물질일까?')}${say('카드를 한 장씩 보고 골라요. <b>모양이 있는 물건</b>이면 물체, <b>물건을 만드는 재료</b>면 물질이에요.')}`;
+ judge(el,c,{key:'m2',bins:['🪑 물체<br>(모양이 있는 것)','🧱 물질<br>(물체를 만드는 재료)'],short:['물체','물질'],items:[
+  {e:'🥄',t:'숟가락',b:0,why:'숟가락은 모양이 있는 물체예요. 철이나 플라스틱으로 만들어요.',h:'숟가락은 무엇을 만드는 재료일까요, 아니면 재료로 만든 물건일까요?'},
+  {e:'🪵',t:'나무',b:1,why:'나무는 의자, 연필, 도마를 만드는 재료(물질)예요.',h:'나무로 무엇을 만들 수 있을까요? 만드는 재료라면…'},
+  {e:'🔩',t:'철',b:1,why:'철은 못, 아령, 자전거를 만드는 재료(물질)예요.',h:'철로 만든 물건을 떠올려 보세요.'},
+  {e:'🪑',t:'의자',b:0,why:'의자는 모양이 있는 물체예요. 나무, 철, 플라스틱으로 만들어요.',h:'의자는 무엇으로 만들까요? 그렇다면 의자는…'},
+  {e:'🧴',t:'플라스틱',b:1,why:'플라스틱은 장난감, 저금통, 통을 만드는 재료(물질)예요.',h:'플라스틱으로 만든 물건을 떠올려 보세요.'},
+  {e:'🚲',t:'자전거',b:0,why:'자전거는 철, 고무, 플라스틱으로 만든 물체예요.',h:'자전거는 여러 재료로 만든 물건이에요.'},
+  {e:'🥛',t:'유리',b:1,why:'유리는 컵, 창문, 거울을 만드는 재료(물질)예요.',h:'유리로 만든 물건을 떠올려 보세요.'}]});
+}});
+S_({id:'m3',ch:1,render(el,c){
+ el.innerHTML=`${head('play','줄 잇기: 성질을 보고 물질 찾기')}${say('왼쪽 물체를 누르고, 그 물체를 만든 <b>물질</b>을 오른쪽에서 눌러 줄을 이어요. 성질이 힌트예요!')}`;
+ lines(el,c,{key:'m3',right:['🪵 나무','🔩 철','🥛 유리','🧴 플라스틱'],items:[
+  {e:'🔪',t:'도마: 고유한 향과 무늬가 있고 물에 젖어요',r:0,h:'향과 무늬가 있는 물질은?',why:'나무는 향과 무늬가 있고 물에 젖어요.'},
+  {e:'🏋️',t:'아령: 단단하고 무거우며 반짝거려요',r:1,h:'단단하고 무겁고 반짝이는 물질은?',why:'철은 단단하고 무거우며 반짝거려요.'},
+  {e:'🍷',t:'컵: 속이 훤히 보이고 떨어뜨리면 깨져요',r:2,h:'투명하고 잘 깨지는 물질은?',why:'유리는 투명하고 잘 깨져요.'},
+  {e:'🐷',t:'저금통: 가볍고 색깔이 알록달록해요',r:3,h:'가볍고 색깔을 다양하게 만들 수 있는 물질은?',why:'플라스틱은 가볍고 모양과 색깔을 다양하게 만들 수 있어요.'},
+  {e:'🔨',t:'뿅망치: 가벼워서 맞아도 아프지 않아요',r:3,h:'가볍고 모양을 마음대로 만들 수 있는 물질은?',why:'뿅망치는 가벼운 플라스틱으로 만들어요.'},
+  {e:'🪟',t:'창문: 밖이 잘 보여요',r:2,h:'투명한 물질은?',why:'창문은 투명한 유리로 만들어요.'}]});
+ el.insertAdjacentHTML('beforeend',ws(1,'물체와 물질의 뜻을 쓰고, 표에 물체를 만든 물질과 그 성질을 써요.'));
+}});
+S_({id:'m4',ch:1,render(el,c){
+ el.innerHTML=`${head('lab','실험: 그릇을 바꾸면 모양과 부피가 변할까?')}`;
+ const sim=h(`<div class="sim"><b>1. 물질 고르기</b><div class="ctl" id="mats"></div><svg class="simsvg" viewBox="0 0 600 300" id="ssvg"></svg><b>2. 옮겨 담을 그릇 고르기</b><div class="ctl" id="cons"></div><div class="narr" id="snarr">물질을 고르고, 그릇을 눌러 옮겨 담아 봐요.</div><div class="tasks" id="stasks"></div><div id="scmp"></div></div>`);
+ const PRED=['그대로예요','늘어나요','줄어들어요'];
+ const bst=brief(el,c,{key:'m4B',target:sim,panels:[
+  {art:'🧱 💧 💨',t:'물질은 <b>고체, 액체, 기체</b> 세 가지 상태로 있어요. 나무 블록은 <b>고체</b>, 물은 <b>액체</b>, 공기는 <b>기체</b>예요.',wait:6},
+  {art:'🫙 ➜ 🥣',t:'이 실험에서는 물질을 <b>모양이 다른 그릇</b>에 옮겨 담아요. 그리고 <b>모양</b>과 <b>부피</b>가 변하는지 살펴봐요.',wait:7},
+  {art:'📏',t:'<b>부피</b>는 물질이 차지하는 공간의 크기예요. 그림 위에 부피가 숫자로 나와요. 공기는 보이지 않아서 <b>점</b>으로 나타냈어요.',wait:7}],
+  check:{q:'이 실험에서 그릇을 바꾸면서 살펴볼 두 가지는?',o:['모양과 부피','색깔과 냄새','무게와 온도','맛과 소리'],h:'두 번째 설명을 다시 떠올려 봐요.'},
+  pred:{q:'예상해 봐요! 물을 <b>넓은 그릇</b>에 옮겨 담으면 물의 부피는?',o:PRED},
+  open:()=>setTimeout(cmp,0)});
+ el.append(sim);
+ el.insertAdjacentHTML('beforeend',ws(2,'내 예상에 ○ 하고, 실험 결과 표에 ‘변해요 / 그대로예요’를 써요.'));
+ const st=S.data.m4||(S.data.m4={s:[],l:[],g:[]});
+ const MAT=[['s','🧱 나무 블록 (고체)'],['l','💧 물 (액체)'],['g','💨 공기 (기체)']];
+ const CON=[{n:'🫙 길쭉한 병',x:255,w:90,h:210},{n:'🥣 넓은 그릇',x:150,w:300,h:100},{n:'📦 네모난 통',x:220,w:160,h:160}];
+ let mat='l',con=0;const svg=$('#ssvg',el),narr=$('#snarr',el);
+ const DOTS=[];{const r=rng(3);for(let i=0;i<46;i++)DOTS.push([r(),r()]);}
+ function draw(){const k=CON[con],B=270,top=B-k.h;
+  let s=`<rect x="0" y="${B}" width="600" height="30" fill="#e8dcc4"/>`;
+  let inner='';
+  if(mat==='s')inner=`<rect x="${300-38}" y="${B-62}" width="76" height="62" rx="4" fill="#c48a4a" stroke="#8a5a2b" stroke-width="3"/><path d="M${270} ${B-45} q30 -8 60 0 M${270} ${B-25} q30 8 60 0" stroke="#8a5a2b" stroke-width="2" fill="none"/>`;
+  if(mat==='l'){const hh=9000/k.w;inner=`<rect x="${k.x+3}" y="${B-hh}" width="${k.w-6}" height="${hh-3}" fill="#5aa9e6" opacity=".85"/><line x1="${k.x+3}" x2="${k.x+k.w-3}" y1="${B-hh}" y2="${B-hh}" stroke="#2f80d1" stroke-width="3"/>`;}
+  if(mat==='g')inner=DOTS.map(d=>`<circle cx="${k.x+8+d[0]*(k.w-16)}" cy="${top+8+d[1]*(k.h-16)}" r="4" fill="#9aa9c9"/>`).join('');
+  s+=inner+`<path d="M${k.x} ${top} V${B} H${k.x+k.w} V${top}" fill="none" stroke="#5b6b85" stroke-width="5" stroke-linejoin="round"/>`;
+  if(mat==='g')s+=`<rect x="${k.x-6}" y="${top-12}" width="${k.w+12}" height="14" rx="4" fill="#5b6b85"/><text x="${k.x+k.w/2}" y="${top-18}" text-anchor="middle" font-size="15" fill="#5b6b85" font-weight="700">마개를 닫았어요</text>`;
+  const vol=mat==='g'?'그릇 안을 가득 채워요':'부피 100';
+  s+=`<rect x="14" y="14" width="190" height="40" rx="10" fill="#fff" stroke="#cfd8c6" stroke-width="2"/><text x="109" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#334">${vol}</text>`;
+  svg.innerHTML=s;}
+ function ctl(){const mb=$('#mats',el),cb=$('#cons',el);mb.innerHTML='';cb.innerHTML='';
+  MAT.forEach(m=>{const b=h(`<button class="btn ${m[0]===mat?'pick y':'ghost'}">${m[1]}</button>`);b.onclick=()=>{mat=m[0];con=0;put(false);};mb.append(b);});
+  CON.forEach((k,i)=>{const b=h(`<button class="btn ${i===con?'pick':''}">${k.n}</button>`);b.onclick=()=>{con=i;put(true);};cb.append(b);});}
+ const SAY={s:'나무 블록은 그릇이 바뀌어도 <b>모양이 그대로</b>예요. 부피도 <b>그대로</b>예요.',l:'물의 <b>모양이 그릇 모양대로 바뀌었어요.</b> 하지만 부피는 <b>100 그대로</b>예요.',g:'공기가 그릇 안의 공간을 <b>가득 채웠어요.</b> 그릇에 따라 모양이 바뀌어요.'};
+ function put(moved){draw();ctl();if(moved){if(!st[mat].includes(con)){st[mat].push(con);save();}narr.innerHTML=`${CON[con].n}에 옮겨 담았어요. ${SAY[mat]}`;}else narr.innerHTML='그릇 버튼을 눌러 옮겨 담아 봐요. 여러 그릇에 담아 비교해요.';cmp();check();}
+ function cmp(){const b=$('#scmp',el);if(!b)return;b.innerHTML=bst.pred!=null&&st.l.includes(1)?`<div class="fbbox ok">🤔 내 예상: <b>${PRED[bst.pred]}</b> → 실제: 넓은 그릇에 옮겨도 물의 부피는 <b>그대로</b>예요. 학습지 2번에 써요.</div>`:'';}
+ function check(){const ok=taskBar($('#stasks',el),[['s','고체를 그릇 2개에 담기'],['l','액체를 그릇 2개에 담기'],['g','기체를 그릇 2개에 담기']],{s:st.s.length>=2,l:st.l.length>=2,g:st.g.length>=2});if(ok){c.ok('m4');c.msg('');}else c.msg('세 가지 물질을 각각 그릇 2개 이상에 옮겨 담아요');}
+ draw();ctl();c.wait('m4');check();
+}});
+S_({id:'m5',ch:1,render(el,c){
+ el.innerHTML=`${head('quiz','빈칸 도전: 고체, 액체, 기체')}${say('실험에서 본 것을 떠올리며 낱말 카드로 빈칸을 채워요.')}`;
+ blanks(el,c,{key:'m5',text:'고체는 그릇이 바뀌어도 모양과 부피가 [변하지 않아요]. 액체는 그릇에 따라 [모양]이 변하지만 부피는 변하지 않아요. 기체는 그릇 안의 공간을 [가득] 채워요.',extra:['변해요','색깔','조금'],h:'실험에서 나무 블록, 물, 공기가 어떻게 되었는지 떠올려 봐요.',ex:'고체·액체·기체의 성질을 잘 정리했어요!'});
+}});
+S_({id:'m6',ch:1,render(el,c){
+ el.innerHTML=`${head('quiz','도전: 물질 마을 퀴즈')}`;
+ quiz(el,c,this,[
+  {ox:'X',q:'물을 길쭉한 병에 옮겨 담으면 물의 부피가 늘어나요.',h:'실험에서 물을 여러 그릇에 옮겼을 때 부피 숫자가 어땠나요?',ex:'액체는 그릇에 따라 모양만 바뀌고 부피는 변하지 않아요.',back:'m4'},
+  {q:'다음 중 <b>기체</b>는 무엇일까요?',o:['풍선 속 공기','얼음','우유','돌멩이'],h:'눈에 잘 보이지 않고, 그릇 안을 가득 채우는 것은?',ex:'풍선 속 공기는 기체예요. 얼음과 돌멩이는 고체, 우유는 액체예요.',back:'m4'},
+  {q:'방향제를 만들 때 <b>유리병</b>을 쓴 까닭으로 알맞은 것은?',o:['투명해서 안이 잘 보여요','물에 젖어서 향이 잘 퍼져요','가볍고 색깔이 다양해요','단단하고 무거워요'],h:'유리의 성질을 떠올려 봐요. 투명하고 잘 깨져요.',ex:'유리는 투명해서 방향제 속이 잘 보여요. 향이 퍼지는 나무 막대는 나무가 물에 젖는 성질을 이용했어요.',back:'m1'}]);
+}});
+S_({id:'m7',ch:1,next:'🌊 다음 구역으로 →',render(el,c){
+ el.innerHTML=`<div class="endbig"><div class="stamp"><div class="se">🧱</div><div class="st">물질 마을 통과</div></div><h2>구역 1 ‘물질 마을’ 탐험 완료!</h2><p class="lead">학습지 1~2번을 다 썼는지 확인하고 체크해요.<br>다음은 <b style="color:#2f80d1">🌊 바다 섬</b>이에요.</p></div>`;
+ checklist(el,c,'chk1',['1번: 물체와 물질의 뜻, 물질과 성질을 썼어요','2번: 실험 예상과 결과 표를 썼어요']);
+}});
+
+/* ===== 구역 2 바다 섬 ===== */
+S_({id:'s1',ch:2,render(el,c){
+ el.innerHTML=`${head('read','지구는 어떻게 생겼을까?')}
+ <div class="two"><div class="card" style="text-align:center"><svg viewBox="0 0 220 220" style="width:100%;max-width:260px"><circle cx="110" cy="110" r="104" fill="#d6ecff"/><circle cx="110" cy="110" r="86" fill="#2f80d1"/><path d="M60 70q20-20 40-6t18 22-14 22-30 0-14-38z M130 120q24-6 34 10t-8 34-26 2 0-46z M118 40q14 0 18 10t-10 10-8-20z" fill="#6cbf5b"/><text x="110" y="18" text-anchor="middle" font-size="13" fill="#2f5f9a" font-weight="700">대기 (공기)</text></svg></div>
+ <div>${say('지구를 우주에서 보면 어떤 모습일까요?')}
+ <ul class="sumlist" style="font-size:19px"><li>🌫️ 지구는 <b>대기</b>로 둘러싸여 있어요. 대기는 지구를 둘러싸고 있는 <b>기체(공기)</b>예요.</li>
+ <li>🏔️ 지구 표면은 <b>육지</b>와 <b>바다</b>로 나눌 수 있어요. 육지에는 산, 들, 강, 호수, 사막, 빙하가 있어요.</li>
+ <li>🌊 <b>바다가 육지보다 더 넓어요.</b></li>
+ <li>🧂 바닷물에는 <b>소금이 많이 녹아 있어서 짠맛</b>이 나요.</li></ul></div></div>`;
+ c.timer(20);
+}});
+S_({id:'s2',ch:2,render(el,c){
+ el.innerHTML=`${head('play','판정 카드: 육지일까, 바닷가일까?')}${say('카드를 보고 <b>육지</b>에서 볼 수 있는지, <b>바다·바닷가</b>에서 볼 수 있는지 골라요.')}`;
+ judge(el,c,{key:'s2',bins:['🏔️ 육지에서<br>볼 수 있어요','🏖️ 바다·바닷가에서<br>볼 수 있어요'],short:['육지','바다·바닷가'],items:[
+  {e:'⛰️',t:'높은 산',b:0,why:'산은 육지에서 볼 수 있어요.',h:'산은 물로 덮여 있나요?'},
+  {e:'🏜️',t:'사막',b:0,why:'사막은 비가 적게 오는 육지예요.',h:'모래가 넓게 펼쳐진 곳이지만 바닷가는 아니에요.'},
+  {e:'🏞️',t:'강과 호수',b:0,why:'강과 호수는 육지에 있는 물이에요. 짠맛이 나지 않아요.',h:'강물과 호숫물은 짠가요?'},
+  {e:'🌊',t:'철썩이는 파도',b:1,why:'파도는 바다에서 볼 수 있어요.',h:'파도가 치는 곳은 어디일까요?'},
+  {e:'🦀',t:'갯벌',b:1,why:'갯벌은 바닷가에 있어요. 썰물 때 드러나요.',h:'게와 조개가 사는 진흙 땅은 어디에 있을까요?'},
+  {e:'🕳️',t:'구멍 뚫린 바위와 절벽',b:1,why:'파도가 오랫동안 깎아서 바닷가에 구멍 뚫린 바위, 절벽, 동굴이 생겨요.',h:'바위를 깎은 것은 무엇일까요? 철썩철썩…'},
+  {e:'🏖️',t:'모래사장',b:1,why:'모래사장은 바닷가에서 볼 수 있어요.',h:'해수욕장을 떠올려 봐요.'}]});
+ el.insertAdjacentHTML('beforeend',ws(3,'빈칸을 채우고, 육지와 바닷가에서 볼 수 있는 것을 2가지씩 써요.'));
+}});
+S_({id:'s3',ch:2,render(el,c){
+ el.innerHTML=`${head('lab','실험: 밀물과 썰물, 갯벌 탐험')}`;
+ const sim=h(`<div class="sim"><svg class="simsvg" viewBox="0 0 600 320" id="tsvg"></svg><div class="ctl"><button class="btn y" id="tgo">⏩ 6시간 지나기</button><b id="tnow"></b></div><div class="narr" id="tnarr"></div><div class="tasks" id="ttasks"></div><div id="tcmp"></div></div>`);
+ const PRED=['높아져요','낮아져요','그대로예요'];
+ const bst=brief(el,c,{key:'s3B',target:sim,panels:[
+  {art:'🌊⬆️',t:'바닷물의 높이가 높아지는 것을 <b>밀물</b>이라고 해요. 밀물 때는 바닷물이 육지 쪽으로 들어와요.',wait:6},
+  {art:'🌊⬇️',t:'바닷물의 높이가 낮아지는 것을 <b>썰물</b>이라고 해요. 썰물 때는 바닷물이 바다 쪽으로 빠져나가요.',wait:6},
+  {art:'🦀🐚',t:'썰물 때 드러나는 넓고 평평한 진흙 땅이 <b>갯벌</b>이에요. 우리나라 갯벌은 주로 <b>서해안과 남해안</b>에 있어요.',wait:7},
+  {art:'⏩',t:'<b>⏩ 6시간 지나기</b> 버튼을 누르면 밀물과 썰물이 바뀌어요. 썰물 때 갯벌에 숨은 <b>생물 4가지</b>를 찾아 눌러요.',wait:6}],
+  check:{q:'<b>썰물</b>은 무엇일까요?',o:['바닷물의 높이가 낮아지는 것','바닷물의 높이가 높아지는 것','파도가 아주 높게 치는 것','바닷물이 짜지는 것'],h:'두 번째 설명을 떠올려 봐요. 썰물 때 바닷물은 어디로 빠져나가나요?'},
+  pred:{q:'예상해 봐요! 밀물에서 썰물이 되면 바닷물의 높이는?',o:PRED},
+  open:()=>setTimeout(cmp,0)});
+ el.append(sim);
+ el.insertAdjacentHTML('beforeend',ws(4,'내 예상에 ○ 하고, 밀물·썰물 그림에 바닷물 높이를 그려요. 찾은 갯벌 생물도 써요.'));
+ const st=S.data.s3||(S.data.s3={hi:1,lo:0,found:[],first:0});
+ const CR=[['🦀','게',150,214,'게는 갯벌에 구멍을 파고 살아요.'],['🐚','조개',250,202,'조개는 갯벌 진흙 속에 숨어 있어요.'],['🪱','갯지렁이',330,196,'갯지렁이는 갯벌 흙을 먹고 깨끗하게 해 줘요.'],['🐙','낙지',420,190,'낙지는 갯벌 구멍 속에 살아요.']];
+ let lvl=st.cur==='lo'?262:150,low=st.cur==='lo',anim=false;const svg=$('#tsvg',el);
+ function draw(){let s=`<rect width="600" height="320" fill="#cfe9ff"/><circle cx="70" cy="50" r="26" fill="#ffd54a"/>`;
+  s+=`<polygon points="0,320 0,262 140,222 300,205 470,192 600,186 600,320" fill="#8d7357"/>`;
+  CR.forEach((k,i)=>{if(lvl>k[3]+6){const f=st.found.includes(i);s+=`<g class="crt" data-i="${i}" style="cursor:pointer"><circle cx="${k[2]}" cy="${k[3]-12}" r="24" fill="${f?'#fff7':'transparent'}" stroke="${f?'#e0533d':'none'}" stroke-width="4"/><text x="${k[2]}" y="${k[3]-2}" font-size="30" text-anchor="middle">${k[0]}</text></g>`;}});
+  s+=`<rect x="0" y="${lvl}" width="600" height="${320-lvl}" fill="#2f80d1" opacity=".78"/><path d="M0 ${lvl} q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;
+  s+=`<polygon points="480,200 530,140 600,128 600,320 480,320" fill="#7fb069"/><text x="545" y="170" font-size="30" text-anchor="middle">🏠</text>`;
+  s+=`<g><rect x="36" y="110" width="12" height="190" fill="#fff" stroke="#555"/>${[0,1,2,3,4,5,6,7,8].map(k=>`<line x1="36" x2="48" y1="${120+k*20}" y2="${120+k*20}" stroke="#555"/>`).join('')}<polygon points="52,${lvl} 64,${lvl-7} 64,${lvl+7}" fill="#e0533d"/><text x="68" y="${lvl+5}" font-size="14" font-weight="800" fill="#b03a2e">바닷물 높이</text></g>`;
+  svg.innerHTML=s;
+  $$('.crt',svg).forEach(g=>g.onclick=()=>{const i=+g.dataset.i;if(!st.found.includes(i)){st.found.push(i);save();}$('#tnarr',el).innerHTML=`${CR[i][0]} <b>${CR[i][1]}</b>을(를) 찾았어요! ${CR[i][4]}`;draw();check();});
+  $('#tnow',el).textContent=low?'지금은 썰물: 바닷물 높이가 낮아요':'지금은 밀물: 바닷물 높이가 높아요';}
+ $('#tgo',el).onclick=()=>{if(anim)return;anim=true;const from=lvl,to=low?150:262;low=!low;st.cur=low?'lo':'hi';const t0=performance.now();
+  const f=now=>{const p=Math.min(1,(now-t0)/2200);lvl=from+(to-from)*p;draw();if(p<1&&document.body.contains(svg))requestAnimationFrame(f);else{anim=false;if(low){st.lo=1;$('#tnarr',el).innerHTML='바닷물이 빠져나가 <b>갯벌</b>이 드러났어요! 숨은 생물을 찾아 눌러요.';}else{if(st.lo)st.back=1;$('#tnarr',el).innerHTML='바닷물이 다시 들어와 갯벌이 물에 잠겼어요.';}save();cmp();check();}};requestAnimationFrame(f);};
+ function cmp(){const b=$('#tcmp',el);if(!b)return;b.innerHTML=bst.pred!=null&&st.lo?`<div class="fbbox ok">🤔 내 예상: <b>${PRED[bst.pred]}</b> → 실제: 썰물이 되자 바닷물 높이가 <b>낮아졌어요</b>. 학습지 4번에 써요.</div>`:'';}
+ function check(){const ok=taskBar($('#ttasks',el),[['lo','썰물 보기'],['hi','다시 밀물 보기'],['f','갯벌 생물 4가지 찾기']],{lo:st.lo,hi:st.back,f:st.found.length>=4});
+  if(ok){c.ok('tide');c.msg('');}else c.msg('밀물과 썰물을 모두 보고, 갯벌 생물 4가지를 찾아요');}
+  $('#tnarr',el).innerHTML=low?'지금은 썰물이에요. 숨은 생물을 찾아 눌러요.':'지금은 밀물이에요. 갯벌이 물에 잠겨 있어요. ⏩ 버튼을 눌러 봐요.';
+ draw();c.wait('tide');check();
+}});
+S_({id:'s4',ch:2,render(el,c){
+ el.innerHTML=`${head('story','그림책: 갯벌은 왜 소중할까?')}${say('그림책을 한 장씩 넘기며 <b>갯벌이 하는 일</b>을 찾아봐요.')}`;
+ book(el,c,{key:'s4',stories:[{t:'📗 갯벌이 하는 일',bg:'linear-gradient(180deg,#cfe9ff,#c9b28a)',pages:[
+  {art:'🦀 🐚 🪱<br>🐙 🐦',txt:'갯벌에는 게, 조개, 갯지렁이, 낙지 같은 <b>다양한 생물</b>이 살아요. 새들도 먹이를 찾으러 날아와요. 갯벌은 생물들의 <b>집</b>이에요.'},
+  {art:'🚱 ➜ 🪱 ➜ 💧',txt:'갯벌의 흙과 생물들은 육지에서 흘러온 <b>오염 물질을 깨끗하게</b> 해 줘요. 갯벌은 자연의 정수기예요.'},
+  {art:'🌀🌊 ➜ 🟫 ➜ 🏠',txt:'태풍이나 큰 파도가 올 때 넓은 갯벌이 힘을 약하게 만들어 <b>자연재해로 생기는 피해를 줄여</b> 줘요.'},
+  {art:'🚯 🚜❌<br>🤝',bg:'linear-gradient(180deg,#e7f6ea,#c9e9cf)',txt:'그런데 쓰레기를 버리거나 갯벌을 메워 땅으로 만들면 갯벌이 사라져요. 환경과 생명을 생각하며 <b>갯벌을 보전</b>해야 해요.'}]}]});
+ el.insertAdjacentHTML('beforeend',ws(5,'갯벌이 소중한 까닭을 2가지 쓰고, 갯벌을 지키는 홍보 문구를 한 줄로 써요.'));
+}});
+S_({id:'s5',ch:2,render(el,c){
+ el.innerHTML=`${head('quiz','도전: 바다 섬 퀴즈')}`;
+ quiz(el,c,this,[
+  {ox:'O',q:'지구는 대기(공기)로 둘러싸여 있어요.',h:'지구를 둘러싸고 있는 기체를 무엇이라고 했나요?',ex:'지구를 둘러싸고 있는 기체를 대기라고 해요.',back:'s1'},
+  {ox:'X',q:'썰물일 때 바닷물의 높이가 높아져요.',h:'실험에서 썰물 때 바닷물 높이 표시가 위로 갔나요, 아래로 갔나요?',ex:'썰물일 때는 바닷물 높이가 낮아지고, 밀물일 때 높아져요.',back:'s3'},
+  {q:'갯벌이 하는 일이 <u>아닌</u> 것은?',o:['바닷물을 모두 민물로 바꿔요','여러 생물이 사는 집이 돼요','오염 물질을 깨끗하게 해 줘요','자연재해 피해를 줄여 줘요'],h:'그림책에서 갯벌이 하는 일 세 가지를 떠올려 봐요.',ex:'갯벌은 생물의 집이 되고, 오염 물질을 깨끗하게 하고, 자연재해 피해를 줄여요.',back:'s4'},
+  {q:'바닷물에서 짠맛이 나는 까닭은?',o:['소금이 많이 녹아 있어서','설탕이 녹아 있어서','갯벌 흙이 섞여서','파도가 쳐서'],h:'바닷물에 많이 녹아 있는 것은?',ex:'바닷물에는 소금이 많이 녹아 있어 짠맛이 나요.',back:'s1'}]);
+}});
+S_({id:'s6',ch:2,next:'🎵 다음 구역으로 →',render(el,c){
+ el.innerHTML=`<div class="endbig"><div class="stamp"><div class="se">🌊</div><div class="st">바다 섬 통과</div></div><h2>구역 2 ‘바다 섬’ 탐험 완료!</h2><p class="lead">학습지 3~5번을 확인하고 체크해요.<br>다음은 <b style="color:#8e44ad">🎵 소리 동굴</b>이에요.</p></div>`;
+ checklist(el,c,'chk2',['3번: 지구의 모습 빈칸과 육지·바닷가에서 볼 수 있는 것을 썼어요','4번: 밀물·썰물 그림과 갯벌 생물을 썼어요','5번: 갯벌이 소중한 까닭과 홍보 문구를 썼어요']);
+}});
+
+/* ===== 구역 3 소리 동굴 ===== */
+S_({id:'so1',ch:3,render(el,c){
+ el.innerHTML=`${head('read','소리는 어떻게 날까?')}
+ ${say('목에 손을 대고 “아~” 소리를 내 봐요. 손에 무엇이 느껴지나요?')}
+ <div class="concept">소리가 나는 물체는 <b>떨림</b>이 있어요. 소리가 나는 소리굽쇠를 물에 대면 물이 튀어 올라요.</div>
+ <div class="two"><div class="card" style="border-top:8px solid #e0a24a"><h3>🔊 소리의 세기</h3><p style="font-size:19px">소리의 <b>크고 작은 정도</b>예요.<br>물체를 세게 치면 <b>크게 떨려서 큰 소리</b>가 나요.</p></div>
+ <div class="card" style="border-top:8px solid #8e44ad"><h3>🎼 소리의 높낮이</h3><p style="font-size:19px">소리의 <b>높고 낮은 정도</b>예요.<br>물체가 <b>빠르게 떨리면 높은 소리</b>, 느리게 떨리면 낮은 소리가 나요.</p></div></div>`;
+ c.timer(18);
+}});
+S_({id:'so2',ch:3,render(el,c){
+ el.innerHTML=`${head('lab','실험: 북과 칼림바로 소리 내기')}`;
+ const sim=h(`<div class="sim"><p class="small">🔈 소리가 나요. 소리가 너무 크면 태블릿 소리를 줄여요. 소리가 안 나도 그림으로 알 수 있어요.</p><div class="two">
+ <div><h3>🥁 북</h3><svg viewBox="0 0 260 190" class="simsvg" id="drum"><path d="M40 72 V150 Q130 190 220 150 V72" fill="#d9443a" stroke="#8a2b22" stroke-width="4"/><path d="M40 100 L80 150 L130 100 L180 150 L220 100" stroke="#ffd54a" stroke-width="4" fill="none"/><ellipse id="mem" cx="130" cy="72" rx="90" ry="22" fill="#fdf3dc" stroke="#8a5a2b" stroke-width="4"/><g id="rice">${[0,1,2,3,4].map(i=>`<circle cx="${90+i*20}" cy="${68+(i%2)*6}" r="6" fill="#f2c94c" stroke="#b8860b" stroke-width="2"/>`).join('')}</g></svg>
+ <div class="ctl"><button class="btn" data-a="hard">💪 세게 치기</button><button class="btn" data-a="soft">🤏 약하게 치기</button></div></div>
+ <div><h3>🎵 칼림바</h3><svg viewBox="0 0 260 190" class="simsvg" id="kal"><rect x="30" y="40" width="200" height="140" rx="20" fill="#c48a4a" stroke="#8a5a2b" stroke-width="4"/><circle cx="130" cy="140" r="18" fill="#6b4423"/><rect x="40" y="60" width="180" height="10" fill="#888"/><rect id="kl" x="70" y="20" width="22" height="120" rx="6" fill="#cfd6df" stroke="#556" stroke-width="2"/><rect x="119" y="20" width="22" height="95" rx="6" fill="#cfd6df" stroke="#556" stroke-width="2"/><rect id="ks" x="168" y="20" width="22" height="70" rx="6" fill="#cfd6df" stroke="#556" stroke-width="2"/><text x="81" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">긴 건반</text><text x="179" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">짧은 건반</text></svg>
+ <div class="ctl"><button class="btn" data-a="long">👆 긴 건반 튕기기</button><button class="btn" data-a="short">👆 짧은 건반 튕기기</button></div></div></div>
+ <div class="narr" id="snarr">버튼을 눌러 소리를 내 봐요.</div><div class="tasks" id="sotasks"></div><div id="socmp"></div></div>`);
+ const PRED=['높은 소리','낮은 소리','소리가 나지 않아요'];
+ const bst=brief(el,c,{key:'so2B',target:sim,panels:[
+  {art:'🥁 💪🤏',t:'북 위에 <b>좁쌀</b>을 올려놓고 북을 <b>세게</b> 칠 때와 <b>약하게</b> 칠 때를 비교해요. 좁쌀이 튀는 모습으로 북의 <b>떨림</b>을 볼 수 있어요.',wait:7},
+  {art:'🎵<br><span style="font-size:22px;letter-spacing:0">긴 건반 · 짧은 건반</span>',t:'칼림바는 쇠 건반을 손가락으로 튕겨 소리를 내는 악기예요. <b>긴 건반</b>과 <b>짧은 건반</b>을 튕겨 소리의 <b>높낮이</b>를 비교해요.',wait:7}],
+  check:{q:'소리의 <b>세기</b>는 무엇일까요?',o:['소리의 크고 작은 정도','소리의 높고 낮은 정도','소리가 나는 곳','소리를 내는 물체의 색깔'],h:'앞 화면의 ‘소리의 세기’ 카드를 떠올려 봐요.'},
+  pred:{q:'예상해 봐요! 칼림바의 <b>짧은 건반</b>을 튕기면 어떤 소리가 날까요?',o:PRED},
+  open:()=>setTimeout(cmp,0)});
+ el.append(sim);
+ el.insertAdjacentHTML('beforeend',ws(6,'내 예상에 ○ 하고, 실험 결과 표의 빈칸을 채워요.'));
+ const st=S.data.so2||(S.data.so2={});
+ const SAY={hard:'북을 <b>세게</b> 치니 북이 <b>크게 떨려</b> 좁쌀이 높이 튀어요. → <b>큰 소리</b> 🔊🔊🔊',soft:'북을 <b>약하게</b> 치니 북이 <b>작게 떨려</b> 좁쌀이 조금 튀어요. → <b>작은 소리</b> 🔈',long:'긴 건반은 <b>느리게 떨려요</b>. → <b>낮은 소리</b> 🎵',short:'짧은 건반은 <b>빠르게 떨려요</b>. → <b>높은 소리</b> 🎶'};
+ $$('[data-a]',sim).forEach(b=>b.onclick=()=>{const a=b.dataset.a;st[a]=1;save();$('#snarr',el).innerHTML=SAY[a];
+  if(a==='hard'||a==='soft'){const big=a==='hard';tone(110,big?0.9:0.6,big?0.9:0.08,'triangle');
+   $('#rice',el).animate([{transform:'translateY(0)'},{transform:`translateY(${big?-48:-8}px)`},{transform:'translateY(0)'}],{duration:big?420:300,iterations:big?3:2,easing:'ease-out'});
+   $('#mem',el).animate([{transform:'translateY(0)'},{transform:`translateY(${big?6:1.5}px)`},{transform:'translateY(0)'}],{duration:70,iterations:big?14:8});}
+  else{const lg=a==='long';tone(lg?220:880,1.2,0.4);$(lg?'#kl':'#ks',el).animate([{transform:'translateX(0)'},{transform:`translateX(${lg?6:3}px)`},{transform:'translateX(0)'},{transform:`translateX(${lg?-6:-3}px)`},{transform:'translateX(0)'}],{duration:lg?260:60,iterations:lg?5:22});}
+  cmp();check();});
+ function cmp(){const b=$('#socmp',el);if(!b)return;b.innerHTML=bst.pred!=null&&st.short?`<div class="fbbox ok">🤔 내 예상: <b>${PRED[bst.pred]}</b> → 실제: 짧은 건반은 빠르게 떨려 <b>높은 소리</b>가 나요. 학습지 6번에 써요.</div>`:'';}
+ function check(){const ok=taskBar($('#sotasks',el),[['hard','북 세게 치기'],['soft','북 약하게 치기'],['long','긴 건반 튕기기'],['short','짧은 건반 튕기기']],st);if(ok){c.ok('snd');c.msg('');}else c.msg('네 가지를 모두 해 봐요');}
+ c.wait('snd');check();
+}});
+S_({id:'so3',ch:3,render(el,c){
+ el.innerHTML=`${head('play','줄 잇기: 소리는 무엇을 통해 전달될까?')}${say('소리는 <b>고체, 액체, 기체</b>를 통해 전달돼요. 왼쪽 장면에서 소리를 전달한 물질의 상태를 찾아 줄을 이어요.')}`;
+ lines(el,c,{key:'so3',right:['🪨 고체','💧 액체','💨 기체'],items:[
+  {e:'🥫',t:'실 전화기로 친구 목소리를 들어요 (실을 통해)',r:0,h:'실은 고체, 액체, 기체 중 무엇일까요?',why:'실 전화기의 소리는 고체인 실을 통해 전달돼요.'},
+  {e:'🪑',t:'책상에 귀를 대고 두드리는 소리를 들어요',r:0,h:'책상은 고체, 액체, 기체 중 무엇일까요?',why:'소리가 고체인 책상을 통해 전달돼요.'},
+  {e:'🏊',t:'수영장 물속에서 음악 소리가 들려요',r:1,h:'물은 어떤 상태일까요?',why:'소리가 액체인 물을 통해 전달돼요.'},
+  {e:'🐬',t:'물속의 돌고래끼리 소리로 이야기해요',r:1,h:'돌고래가 사는 곳은?',why:'돌고래의 소리는 물(액체)을 통해 전달돼요.'},
+  {e:'🗣️',t:'교실에서 친구 목소리가 들려요',r:2,h:'친구와 나 사이에는 무엇이 있을까요?',why:'목소리는 기체인 공기를 통해 전달돼요.'},
+  {e:'📢',t:'운동장에서 방송 소리가 들려요',r:2,h:'스피커와 내 귀 사이에는 무엇이 있을까요?',why:'방송 소리는 공기(기체)를 통해 전달돼요.'}]});
+ el.insertAdjacentHTML('beforeend',ws(7,'고체, 액체, 기체를 통해 소리가 전달되는 예를 하나씩 써요.'));
+}});
+S_({id:'so4',ch:3,render(el,c){
+ el.innerHTML=`${head('play','판정 카드: 소음을 줄이는 방법')}${say('소음을 줄이는 방법은 두 가지예요. 소리를 <b>작게 내거나</b>(세기 줄이기), 소리가 <b>전달되지 않게 막거나</b>! 카드를 보고 어느 쪽인지 골라요.')}`;
+ judge(el,c,{key:'so4',bins:['🔉 소리의 세기를<br>줄여요','🧱 소리가 전달되지<br>않게 막아요'],short:['세기 줄이기','전달 막기'],items:[
+  {e:'🪑',t:'의자 다리에 덮개 씌우기',b:0,why:'덮개가 바닥에 닿는 충격을 줄여 의자를 끌 때 나는 소리가 작아져요.',h:'덮개를 씌우면 의자를 끄는 소리 자체가 어떻게 될까요?'},
+  {e:'🗣️',t:'실내에서는 작은 목소리로 말하기',b:0,why:'목소리를 작게 내면 소리의 세기가 줄어요.',h:'목소리를 작게 내는 것은 소리를 막는 걸까요, 작게 내는 걸까요?'},
+  {e:'🎧',t:'이어폰 소리 줄이기',b:0,why:'소리를 작게 하면 세기가 줄어요.',h:'볼륨을 줄이면 소리가 어떻게 될까요?'},
+  {e:'🧱',t:'도로 옆에 방음벽 세우기',b:1,why:'방음벽이 자동차 소리가 집까지 전달되지 않게 막아요.',h:'방음벽은 자동차 소리를 작게 만들까요, 가로막을까요?'},
+  {e:'🌳',t:'도로와 집 사이에 나무 심기',b:1,why:'나무가 소리가 전달되는 것을 막아 줘요.',h:'나무는 자동차와 집 사이에서 무엇을 할까요?'},
+  {e:'🪟',t:'시끄러울 때 창문 닫기',b:1,why:'창문이 바깥 소리가 들어오지 않게 막아요.',h:'창문을 닫으면 바깥 소리가 작게 나나요, 막히나요?'}]});
+ el.insertAdjacentHTML('beforeend',ws(8,'소음을 줄이는 방법을 두 가지로 나누어 쓰고, 우리 교실에서 실천할 일을 써요.'));
+}});
+S_({id:'so5',ch:3,render(el,c){
+ el.innerHTML=`${head('quiz','도전: 소리 동굴 퀴즈')}`;
+ quiz(el,c,this,[
+  {ox:'O',q:'소리가 나는 물체는 떨림이 있어요.',h:'소리굽쇠를 물에 대면 어떻게 되었나요?',ex:'소리가 나는 물체는 떨림이 있어요.',back:'so1'},
+  {q:'북을 <b>약하게</b> 치면 어떻게 될까요?',o:['북이 작게 떨려 작은 소리가 나요','북이 크게 떨려 큰 소리가 나요','북이 빠르게 떨려 높은 소리가 나요','북이 떨리지 않아요'],h:'실험에서 약하게 칠 때 좁쌀이 어떻게 튀었나요?',ex:'약하게 치면 작게 떨려서 작은 소리가 나요.',back:'so2'},
+  {q:'칼림바의 <b>짧은 건반</b>을 튕기면?',o:['빠르게 떨려 높은 소리가 나요','느리게 떨려 낮은 소리가 나요','크게 떨려 큰 소리가 나요','소리가 나지 않아요'],h:'짧은 건반은 빠르게 떨렸나요, 느리게 떨렸나요?',ex:'짧은 건반은 빠르게 떨려 높은 소리가 나요.',back:'so2'},
+  {ox:'X',q:'소리는 공기(기체)를 통해서만 전달되고, 물이나 책상으로는 전달되지 않아요.',h:'수영장 물속에서 음악이 들렸던 장면을 떠올려 봐요.',ex:'소리는 고체, 액체, 기체를 통해 모두 전달돼요.',back:'so3'}]);
+}});
+S_({id:'so6',ch:3,next:'🧼 마지막 구역으로 →',render(el,c){
+ el.innerHTML=`<div class="endbig"><div class="stamp"><div class="se">🎵</div><div class="st">소리 동굴 통과</div></div><h2>구역 3 ‘소리 동굴’ 탐험 완료!</h2><p class="lead">학습지 6~8번을 확인하고 체크해요.<br>마지막은 <b style="color:#16a085">🧼 건강 마을</b>이에요.</p></div>`;
+ checklist(el,c,'chk3',['6번: 소리 실험 예상과 결과 표를 썼어요','7번: 고체·액체·기체로 소리가 전달되는 예를 썼어요','8번: 소음을 줄이는 방법과 우리 교실 실천을 썼어요']);
+}});
+
+/* ===== 구역 4 건강 마을 ===== */
+S_({id:'h1',ch:4,render(el,c){
+ el.innerHTML=`${head('read','생활 속 감염병')}
+ ${say('감기에 걸린 친구 옆에 있다가 나도 감기에 걸린 적이 있나요?')}
+ <div class="concept"><b>감염병</b>은 눈에 보이지 않는 아주 작은 <b>세균이나 바이러스</b>가 몸에 들어와 생기는 병이에요. <b>다른 사람에게 옮을 수 있어요.</b></div>
+ <div class="rtiles"><div class="rtile"><div class="re">🤧</div><b>독감</b><span>열, 기침, 몸살</span></div><div class="rtile"><div class="re">🔴</div><b>수두</b><span>몸에 물집이 생겨요</span></div><div class="rtile"><div class="re">😮‍💨</div><b>볼거리</b><span>볼이 붓고 아파요</span></div><div class="rtile"><div class="re">👁️</div><b>결막염</b><span>눈이 빨갛고 가려워요</span></div><div class="rtile"><div class="re">🤢</div><b>식중독</b><span>상한 음식 때문에 배가 아파요</span></div><div class="rtile"><div class="re">😷</div><b>코로나19</b><span>열, 기침, 목 아픔</span></div></div>
+ <div class="mis">⚠️ 감염병에 걸리면 <b>내 몸이 아플 뿐 아니라 다른 사람에게 병을 옮길 수 있어서</b> 위험해요.</div>`;
+ c.timer(20);
+}});
+S_({id:'h2',ch:4,render(el,c){
+ el.innerHTML=`${head('play','줄 잇기: 이렇게 옮으니까, 이렇게 막아요')}${say('왼쪽은 감염병이 옮는 장면이에요. 그것을 막는 <b>예방 방법</b>을 오른쪽에서 찾아 줄을 이어요.')}`;
+ lines(el,c,{key:'h2',right:['🧼 비누로 30초 이상 손 씻기','💪 기침할 때 옷소매로 가리기','🍳 음식은 익혀 먹고 물은 끓여 마시기','🦟 모기에 물리지 않게 긴 옷 입기','🏠 아플 때는 집에서 쉬기'],items:[
+  {e:'✋',t:'놀이터에서 논 손으로 과자를 집어 먹어요',r:0,h:'손에 묻은 세균을 없애려면?',why:'손을 깨끗이 씻으면 손에 묻은 세균과 바이러스를 없앨 수 있어요.'},
+  {e:'🤧',t:'기침할 때 침방울이 친구에게 튀어요',r:1,h:'침방울이 퍼지지 않게 하려면?',why:'옷소매로 입과 코를 가리면 침방울이 덜 퍼져요.'},
+  {e:'🍱',t:'더운 날 상한 음식을 먹었어요',r:2,h:'음식 속 세균을 없애려면?',why:'음식을 익히고 물을 끓이면 세균이 줄어 식중독을 막아요.'},
+  {e:'🦟',t:'여름밤 풀숲에서 모기에 물렸어요',r:3,h:'모기에 물리지 않으려면?',why:'모기가 옮기는 감염병도 있어요. 긴 옷과 모기장을 써요.'},
+  {e:'🤒',t:'열이 나는데 학교에 왔어요',r:4,h:'아픈 사람이 다른 사람에게 병을 옮기지 않으려면?',why:'아플 때 집에서 쉬면 다른 친구에게 병이 옮지 않아요.'}]});
+ el.insertAdjacentHTML('beforeend',ws(9,'생활 속 감염병 이름 3가지와 감염병이 위험한 까닭을 써요.'));
+}});
+S_({id:'h3',ch:4,render(el,c){
+ el.innerHTML=`${head('lab','실험: 감염병은 어떻게 퍼질까?')}`;
+ const sim=h(`<div class="sim"><b>지킬 예방 수칙을 골라요 (눌러서 켜고 끄기)</b><div class="ctl" id="rules"></div><div class="ctl"><button class="btn y" id="hrun">▶ 5일 동안 지켜보기</button><b id="hday"></b></div>
+ <div id="hgrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:460px"></div>
+ <div class="narr" id="hnarr">수칙을 고르고 ▶ 버튼을 눌러요. 꼭 해 볼 것: <b>수칙 0개</b>, <b>수칙 3개 모두</b></div>
+ <table class="tbl" style="margin-top:8px"><thead><tr><th>지킨 예방 수칙</th><th>5일 뒤 아픈 친구</th></tr></thead><tbody id="hlog"></tbody></table><div class="tasks" id="htasks"></div><div id="hcmp"></div>
+ <p class="small">※ 아주 간단하게 만든 모형이에요. 실제 감염병은 종류에 따라 퍼지는 빠르기가 달라요.</p></div>`);
+ const PRED=['아픈 친구가 아주 많아져요','1명 그대로예요','아픈 친구가 없어져요'];
+ const bst=brief(el,c,{key:'h3B',target:sim,panels:[
+  {art:'🙂🙂🙂<br>🙂🤒🙂<br>🙂🙂🙂',t:'우리 반 친구 <b>36명</b>의 모형이에요. 처음에는 <b>1명</b>만 감염병에 걸렸어요(🤒).',wait:6},
+  {art:'🤒 ➜ 🙂',t:'아픈 친구는 <b>바로 옆에 앉은 친구</b>에게 병을 옮길 수 있어요. 하루하루 어떻게 퍼지는지 지켜봐요.',wait:6},
+  {art:'🧼 💪 🏠',t:'예방 수칙 세 가지(<b>손 씻기, 기침 예절, 아프면 집에서 쉬기</b>)를 켜고 끌 수 있어요. <b>수칙 0개</b>일 때와 <b>3개 모두</b> 지킬 때를 비교해요.',wait:7}],
+  check:{q:'이 실험에서 처음에 아픈 친구는 몇 명일까요?',o:['1명','36명','3명','5명'],h:'첫 번째 설명을 다시 떠올려 봐요.'},
+  pred:{q:'예상해 봐요! 수칙을 <b>하나도</b> 지키지 않으면 5일 뒤 우리 반은?',o:PRED},
+  open:()=>setTimeout(cmp,0)});
+ el.append(sim);
+ el.insertAdjacentHTML('beforeend',ws(10,'내 예상에 ○ 하고, 실험 결과(아픈 친구 수)와 알게 된 점을 써요.'));
+ const st=S.data.h3||(S.data.h3={runs:{}});const R=[['wash','🧼 손 씻기'],['cough','💪 기침 예절'],['rest','🏠 아프면 쉬기']];const on={wash:0,cough:0,rest:0};
+ const grid=$('#hgrid',el),N=6;let busy=false;
+ function cells(state){grid.innerHTML=state.map(v=>`<div class="cell" style="font-size:26px;background:${v===0?'#e8f3df':v===1?'#fde4e1':'#eceff4'}">${v===0?'🙂':v===1?'🤒':'🏠'}</div>`).join('');}
+ function rules(){const b=$('#rules',el);b.innerHTML='';R.forEach(r=>{const x=h(`<button class="btn ${on[r[0]]?'pick y':'ghost'}">${on[r[0]]?'✔ ':''}${r[1]}</button>`);x.onclick=()=>{if(busy)return;on[r[0]]^=1;rules();};b.append(x);});}
+ function label(){const a=R.filter(r=>on[r[0]]).map(r=>r[1]);return a.length?a.join(', '):'없음 (0개)';}
+ function log(){$('#hlog',el).innerHTML=Object.keys(st.runs).map(k=>`<tr><td>${k}</td><td><b>${st.runs[k]}명</b> / 36명</td></tr>`).join('');}
+ $('#hrun',el).onclick=()=>{if(busy)return;busy=true;const r=rng(20261209);let rate=0.5-0.15*on.wash-0.15*on.cough;
+  const s=Array(N*N).fill(0),got=Array(N*N).fill(-1);const c0=14;s[c0]=1;got[c0]=0;let d=0;cells(s);$('#hday',el).textContent='0일째';
+  const t=setInterval(()=>{d++;const nw=[];for(let i=0;i<N*N;i++){if(s[i]!==1)continue;if(on.rest&&got[i]<d-1)continue;const x=i%N,y=Math.floor(i/N);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=N||Y>=N)return;const j=Y*N+X;if(s[j]===0&&r()<rate)nw.push(j);});}
+   nw.forEach(j=>{if(s[j]===0){s[j]=1;got[j]=d;}});if(on.rest)for(let i=0;i<N*N;i++)if(s[i]===1&&got[i]<d)s[i]=2;
+   cells(s);const sick=s.filter(v=>v>0).length;$('#hday',el).textContent=`${d}일째 · 아픈 친구 ${sick}명`;
+   if(d>=5){clearInterval(t);busy=false;const n=R.filter(q=>on[q[0]]).length;st.runs[label()]=sick;if(n===0)st.z=sick;if(n===3)st.a=sick;save();log();
+    $('#hnarr',el).innerHTML=`5일 뒤 아픈 친구는 <b>${sick}명</b>이에요. (지킨 수칙: ${label()})`;cmp();check();}},800);timers.push(t);};
+ function cmp(){const b=$('#hcmp',el);if(!b)return;b.innerHTML=bst.pred!=null&&st.z!=null?`<div class="fbbox ok">🤔 내 예상: <b>${PRED[bst.pred]}</b> → 실제: 수칙을 하나도 지키지 않으니 5일 뒤 <b>${st.z}명</b>이 아팠어요.${st.a!=null?` 수칙 3개를 모두 지키니 <b>${st.a}명</b>만 아팠어요.`:''} 학습지 10번에 써요.</div>`:'';}
+ function check(){const ok=taskBar($('#htasks',el),[['z','수칙 0개로 해 보기'],['a','수칙 3개 모두 지키고 해 보기']],{z:st.z!=null,a:st.a!=null});if(ok){c.ok('sp');c.msg('');}else c.msg('수칙 0개, 수칙 3개 모두 — 두 가지를 해 봐요');}
+ cells(Array(36).fill(0).map((_,i)=>i===14?1:0));rules();log();c.wait('sp');check();
+}});
+S_({id:'h4',ch:4,render(el,c){
+ el.innerHTML=`${head('quiz','빈칸 도전: 안전한 생활')}${say('실험에서 알게 된 것을 떠올리며 빈칸을 채워요.')}`;
+ blanks(el,c,{key:'h4',text:'감염병 예방 수칙은 건강하고 안전한 생활을 하려고 정해 놓은 [규칙]이에요. 나 혼자가 아니라 [모든] 사람이 예방 수칙을 [꾸준히] 지키면 감염병이 퍼지는 것을 막을 수 있어요.',extra:['놀이','몇몇','가끔'],h:'실험에서 수칙을 모두 지킬 때 아픈 친구가 어떻게 되었는지 떠올려 봐요.',ex:'모두가 꾸준히 지키는 것이 중요해요!'});
+}});
+S_({id:'h5',ch:4,render(el,c){
+ el.innerHTML=`${head('write','나의 예방 수칙 약속')}${say('내가 꼭 지킬 예방 수칙을 <b>3개</b> 골라 약속해요. 정답은 없어요!')}`;
+ pledge(el,c,{key:'h5',n:3,btn:'🤙 약속하기',okTxt:'멋진 약속이에요! 학습지 11번에 써요.',cards:[['🧼','비누로 30초 이상 손 씻기'],['💪','기침할 땐 옷소매로 가리기'],['🏠','아플 때는 집에서 쉬기'],['🍳','음식은 익혀 먹고 물은 끓여 마시기'],['🙅','손으로 눈·코·입 만지지 않기'],['💉','예방 접종 받기'],['🪟','창문 열어 환기하기'],['🥤','컵·수건은 내 것만 쓰기']]});
+ el.insertAdjacentHTML('beforeend',ws(11,'내가 지킬 예방 수칙 3가지를 쓰고, 일주일 동안 지켰는지 표에 ○ 표시해요.'));
+}});
+S_({id:'h6',ch:4,render(el,c){
+ el.innerHTML=`${head('quiz','도전: 건강 마을 퀴즈')}`;
+ quiz(el,c,this,[
+  {ox:'O',q:'감염병은 다른 사람에게 옮을 수 있어서 위험해요.',h:'감염병이 위험한 까닭 두 가지를 떠올려 봐요.',ex:'감염병은 내 몸도 아프고, 다른 사람에게 옮길 수 있어 위험해요.',back:'h1'},
+  {q:'식중독을 막는 방법으로 알맞은 것은?',o:['음식을 익혀 먹고 물은 끓여 마셔요','기침할 때 옷소매로 가려요','모기장을 쳐요','창문을 닫아요'],h:'식중독은 무엇 때문에 생겼나요? 상한 …',ex:'식중독은 상한 음식 때문에 생겨요. 음식을 익혀 먹으면 막을 수 있어요.',back:'h2'},
+  {q:'실험에서 예방 수칙을 모두 지켰을 때 어떻게 되었나요?',o:['아픈 친구가 훨씬 적었어요','아픈 친구가 더 많아졌어요','아무 차이가 없었어요','처음 아픈 친구도 바로 나았어요'],h:'실험 결과 표의 두 숫자를 비교해 봐요.',ex:'모두가 예방 수칙을 지키면 감염병이 퍼지는 것을 막을 수 있어요.',back:'h3'}]);
+}});
+S_({id:'h7',ch:4,next:'탐험 완료 ✔',render(el,c){
+ el.innerHTML=`<div class="endbig"><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${CH.map(z=>`<div class="stamp" style="width:140px;height:140px;border-color:${z.c};color:${z.c}"><div class="se" style="font-size:46px">${z.e}</div><div class="st" style="font-size:15px">${z.name}</div></div>`).join('')}</div><h2>🏆 2학기 과학 복습 탐험 완료!</h2></div>
+ <div class="card"><b>📌 다시 정리해요</b><ol class="sumlist"><li>물체는 물질로 이루어져 있어요. 고체는 모양과 부피가 그대로, 액체는 모양만 변하고, 기체는 그릇을 가득 채워요.</li><li>지구는 대기로 둘러싸여 있고, 바다가 육지보다 넓어요. 밀물·썰물 때 바닷물 높이가 달라지고, 갯벌은 소중해요.</li><li>소리가 나는 물체는 떨려요. 세게 치면 큰 소리, 빠르게 떨리면 높은 소리! 소리는 고체·액체·기체로 전달돼요.</li><li>감염병은 다른 사람에게 옮아요. 모두가 예방 수칙을 꾸준히 지키면 막을 수 있어요.</li></ol></div>
+ ${ws(12,'가장 재미있었던 구역과 그 까닭을 쓰고, 스스로 평가에 색칠해요.')}`;
+ checklist(el,c,'chk4',['9번: 감염병 이름과 위험한 까닭을 썼어요','10번: 퍼짐 실험 결과와 알게 된 점을 썼어요','11번: 나의 예방 수칙 약속을 썼어요','12번: 재미있었던 구역과 스스로 평가를 했어요']);
+}});
+
+/* ---------- engine ---------- */
+function chStart(n){return STEPS.findIndex(s=>s.ch===n);}
+function drawChs(){const box=$('#chs');box.innerHTML='';const cur=STEPS[S.i].ch;
+ CH.forEach(x=>{const idx=STEPS.map((s,i)=>s.ch===x.n?i:-1).filter(i=>i>=0);const dn=idx.filter(i=>S.done[STEPS[i].id]).length;
+  const b=h(`<button class="${cur===x.n?'on':''} ${!T&&chStart(x.n)>S.max?'lockd':''}">${x.e} ${x.name}<span class="bar" style="width:${Math.round(dn/idx.length*100)}%"></span></button>`);
+  b.onclick=()=>{const s=chStart(x.n);if(T||s<=S.max)go(s);};box.append(b);});}
+function go(i){S.i=Math.max(0,Math.min(STEPS.length-1,i));S.max=Math.max(S.max,S.i);if(S.ret!=null&&S.i===S.ret)S.ret=null;save();render();window.scrollTo(0,0);}
+function render(){
+ timers.forEach(t=>clearInterval(t));timers=[];$$('.modal').forEach(m=>m.remove());
+ const step=STEPS[S.i];curZ=step.ch||1;document.body.dataset.z=curZ;app.innerHTML='';const el=h('<div class="screen"></div>');app.append(el);
+ const gates=new Set();let tl=0;const bypass=T||(S.done[step.id]&&S.ret==null);
+ const c={wait(k){if(!bypass)gates.add(k);upd();},ok(k){gates.delete(k);upd();},
+  timer(sec){if(bypass)return;gates.add('timer');tl=sec;upd();const t=setInterval(()=>{tl--;if(tl<=0){clearInterval(t);gates.delete('timer');}upd();},1000);timers.push(t);},
+  msg(t){msgEl.textContent=t||'';}};
+ const returning=S.ret!=null&&S.i<S.ret;
+ function upd(){const ready=gates.size===0;nextBtn.disabled=!ready||S.i===STEPS.length-1&&!!S.done[step.id]&&false;
+  if(ready){if(!S.done[step.id]){S.done[step.id]=true;save();drawChs();}nextBtn.textContent=returning?'↩ 문제로 돌아가기':(step.next||'다음 →');}
+  else if(gates.has('timer')&&gates.size===1)nextBtn.textContent=`읽는 중… ${tl}`;else nextBtn.textContent='활동을 마치면 다음';}
+ c.msg('');step.render.call(step,el,c);if(returning){c.timer(12);c.msg('설명을 다시 읽고 문제로 돌아가요');}upd();drawChs();
+ prevBtn.style.visibility=S.i>0?'visible':'hidden';
+ nextBtn.style.visibility=S.i===STEPS.length-1?'hidden':'visible';
+ if(S.i===STEPS.length-1){const fin=h('<div style="text-align:center;margin:16px 0"><button class="btn y" id="fin">탐험 완료 ✔</button></div>');el.append(fin);$('#fin').onclick=()=>{if(!S.done[step.id]&&!T){c.msg('스스로 확인을 모두 체크해요');return;}modal('<div class="endbig"><div class="e">🔎</div><h2>수고했어요!</h2><p class="lead">학습지를 선생님께 내요.</p></div>',0);};}
+ nextBtn.onclick=()=>{if(nextBtn.disabled)return;if(returning){const r=S.ret;go(r);}else go(S.i+1);};
+}
+prevBtn.onclick=()=>go(S.i-1);
+$('#reset').onclick=()=>{const m=h(`<div class="modal"><div class="mbox"><h3>처음부터 다시 할까요?</h3><p>이 태블릿에 저장된 지금까지의 활동 기록이 지워져요.</p><div class="mfoot"><button class="btn ghost" id="rc">취소</button> <button class="btn" id="ro">처음부터</button></div></div></div>`);document.body.append(m);$('#rc',m).onclick=()=>m.remove();$('#ro',m).onclick=()=>{m.remove();S=fresh();save();render();};};
+render();
+</script>
+</body>
+</html>
